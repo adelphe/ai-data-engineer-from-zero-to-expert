@@ -22,13 +22,17 @@ Live status of the build. Updated at the end of each session.
   - `.github/ISSUE_TEMPLATE/` and `DISCUSSION_TEMPLATE/`
   - `mkdocs.yml` and `docs/` - MkDocs Material skeleton with glossary
   - README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, LICENSE
+- **P02-pilot**: Three pilot modules built end-to-end:
+  - **Module 0.1 (Workstation)**: README, LAB, exercises, quiz, 3-tier hints, tests, starter, solution, checkpoint
+  - **Module 1.4 (Data Quality & Contracts)**: Full lesson with quality gates, fail-closed principle; `aide/quality/` package with FreshnessCheck, VolumeCheck, SchemaCheck, BusinessRuleCheck, QualityGate
+  - **Module 2.6 (Indexing & Retrieval)**: Full lesson with brute-force kNN, BM25, hybrid RRF; `aide/index/` package with BruteForceIndex, BM25Index, HybridRetriever; "In industry" box
 
 ---
 
 ## Next
 
-- P02-pilot: Build pilot modules (0.1, 1.4, 2.6) end-to-end
-- Then: Remaining L0 modules
+- Remaining L0 modules (0.2, 0.3, 0.4, 0.5, 0.6)
+- G0 Data Detective gate
 
 ---
 
