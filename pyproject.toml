@@ -130,10 +130,10 @@ aide-grade = "aide.grade.cli:app"
 aide-generate = "datasets.generators.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert"
-Documentation = "https://ai-data-engineer.github.io/ai-data-engineer-from-zero-to-expert/"
-Repository = "https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert"
-Issues = "https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues"
+Homepage = "https://github.com/adelphe/ai-data-engineer-from-zero-to-expert"
+Documentation = "https://adelphe.github.io/ai-data-engineer-from-zero-to-expert/"
+Repository = "https://github.com/adelphe/ai-data-engineer-from-zero-to-expert"
+Issues = "https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["aide", "datasets", "fakes", "tools"]

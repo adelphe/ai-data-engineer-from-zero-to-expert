@@ -82,7 +82,7 @@ make generate-check
 
 ### "Starter code already passes"
 
-This is a bug. Please [report it](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues).
+This is a bug. Please [report it](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues).
 
 ### "Can't find test file"
 
@@ -154,8 +154,8 @@ The default model (Llama 3.2 3B) needs ~8GB RAM. If you have less:
 
 ## Still Stuck?
 
-1. Search [existing issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues)
-2. Ask in [Discussions](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions)
+1. Search [existing issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues)
+2. Ask in [Discussions](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions)
 3. Open a new issue with:
    - Your OS and Python version
    - The exact error message

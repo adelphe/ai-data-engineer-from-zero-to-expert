@@ -8,8 +8,8 @@ Thank you for your interest in improving the AI Data Engineer course!
 
 Found a bug or unclear explanation?
 
-1. Check [existing issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues)
-2. If new, [open an issue](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues/new/choose)
+1. Check [existing issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues)
+2. If new, [open an issue](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues/new/choose)
 
 ### Fix Typos and Improve Content
 
@@ -100,4 +100,4 @@ By contributing, you agree that your contributions will be licensed under:
 
 ## Questions?
 
-Ask in [Discussions](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions) or reach out to the maintainers.
+Ask in [Discussions](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions) or reach out to the maintainers.

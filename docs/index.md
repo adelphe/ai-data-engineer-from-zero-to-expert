@@ -50,8 +50,8 @@ Ready to begin?
 
 ## Community
 
-- [GitHub Discussions](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions) - Ask questions, share your work
-- [Issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues) - Report bugs, suggest improvements
+- [GitHub Discussions](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions) - Ask questions, share your work
+- [Issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues) - Report bugs, suggest improvements
 
 ## License
 

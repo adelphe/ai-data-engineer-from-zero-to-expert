@@ -2,8 +2,8 @@
 
 Build the data foundation that makes AI agents reliable.
 
-[![CI](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/actions/workflows/ci.yml/badge.svg)](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/actions/workflows/ci.yml)
-[![Docs](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/actions/workflows/docs.yml/badge.svg)](https://ai-data-engineer.github.io/ai-data-engineer-from-zero-to-expert/)
+[![CI](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/actions/workflows/ci.yml/badge.svg)](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/actions/workflows/ci.yml)
+[![Docs](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/actions/workflows/docs.yml/badge.svg)](https://adelphe.github.io/ai-data-engineer-from-zero-to-expert/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -38,7 +38,7 @@ Click **Code** > **Codespaces** > **Create codespace**. Done.
 ### Option 2: Local Setup
 
 ```bash
-git clone https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert.git
+git clone https://github.com/adelphe/ai-data-engineer-from-zero-to-expert.git
 cd ai-data-engineer-from-zero-to-expert
 
 # Install uv (fast Python package manager)
@@ -108,8 +108,8 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Community
 
-- [GitHub Discussions](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions) - Questions and discussions
-- [Issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues) - Bug reports and feature requests
+- [GitHub Discussions](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions) - Questions and discussions
+- [Issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues) - Bug reports and feature requests
 
 ## License
 

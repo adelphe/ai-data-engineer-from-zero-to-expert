@@ -4,16 +4,16 @@ Thank you for your interest in improving this course! This document explains how
 
 ## Quick Links
 
-- [Issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues) - Report bugs or request features
-- [Discussions](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions) - Ask questions or share ideas
+- [Issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues) - Report bugs or request features
+- [Discussions](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions) - Ask questions or share ideas
 - [Code of Conduct](CODE_OF_CONDUCT.md) - Expected behavior
 
 ## Ways to Contribute
 
 ### Report a Bug
 
-1. Search [existing issues](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues) first
-2. If new, [create an issue](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/issues/new?template=bug_report.yml)
+1. Search [existing issues](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues) first
+2. If new, [create an issue](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/issues/new?template=bug_report.yml)
 3. Include: module, steps to reproduce, error message, environment
 
 ### Improve Content
@@ -122,7 +122,7 @@ By contributing, you agree your work will be licensed under:
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert/discussions)
+- Open a [Discussion](https://github.com/adelphe/ai-data-engineer-from-zero-to-expert/discussions)
 - Tag maintainers in an issue
 
 Thank you for helping make this course better!

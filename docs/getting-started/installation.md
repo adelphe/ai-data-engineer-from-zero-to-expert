@@ -24,7 +24,7 @@ The environment will be ready in about 2 minutes.
 
 ```bash
 # Clone the repository
-git clone https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert.git
+git clone https://github.com/adelphe/ai-data-engineer-from-zero-to-expert.git
 cd ai-data-engineer-from-zero-to-expert
 
 # Install uv (fast Python package manager)
