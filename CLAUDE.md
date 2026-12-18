@@ -9,7 +9,7 @@ You are building an open-source, hands-on course repository. Act as a **senior A
 
 ## Session ritual
 **Start:** read `CLAUDE.md`, `BUILD_PROGRESS.md`, `PLAN.md`, then the spec files named by the prompt. Say in one line what you will build this session.
-**End:** update `BUILD_PROGRESS.md` (done / next / open issues / decisions / provisional code to replace), commit, and give a short summary: what was built, test results, anything I should review.
+**End:** update `BUILD_PROGRESS.md` (done / next / open issues / decisions / provisional code to replace), **mark the completed row in `BUILD_ORDER.md`** (change ☐ to ✓), commit, and give a short summary: what was built, test results, anything I should review.
 
 ## Workflow for every module
 1. Reference solution in `solutions/<module>/` (and the shared toolkit in `aide/`).
