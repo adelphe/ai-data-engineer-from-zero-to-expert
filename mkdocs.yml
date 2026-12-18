@@ -1,10 +1,10 @@
 site_name: AI Data Engineer - From Zero to Expert
-site_url: https://ai-data-engineer.github.io/ai-data-engineer-from-zero-to-expert/
+site_url: https://adelphe.github.io/ai-data-engineer-from-zero-to-expert/
 site_description: A hands-on course for building agent-ready data systems
 site_author: AI Data Engineer Course Team
 
-repo_name: ai-data-engineer/course
-repo_url: https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert
+repo_name: adelphe/ai-data-engineer-from-zero-to-expert
+repo_url: https://github.com/adelphe/ai-data-engineer-from-zero-to-expert
 edit_uri: edit/main/docs/
 
 copyright: >
@@ -88,7 +88,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert
+      link: https://github.com/adelphe/ai-data-engineer-from-zero-to-expert
   analytics:
     provider: google
     property: G-XXXXXXXXXX  # Replace with actual tracking ID
