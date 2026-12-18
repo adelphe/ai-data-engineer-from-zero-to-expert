@@ -1,0 +1,206 @@
+# Docker Compose for AI Data Engineer Course
+# Usage: docker compose --profile <profile> up -d
+#
+# Profiles:
+#   pgvector     - PostgreSQL with pgvector extension
+#   observability - Prometheus + Grafana stack
+#   lineage      - Marquez for data lineage
+#   streaming    - Redpanda for event streaming
+#   storage      - MinIO as local S3
+
+services:
+  #------------------------------------------------------------------------------
+  # pgvector Profile - PostgreSQL with vector search
+  #------------------------------------------------------------------------------
+  pgvector:
+    image: pgvector/pgvector:pg16
+    profiles: ["pgvector"]
+    container_name: aide-pgvector
+    environment:
+      POSTGRES_USER: aide
+      POSTGRES_PASSWORD: aide_dev
+      POSTGRES_DB: aide
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aide"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  #------------------------------------------------------------------------------
+  # Observability Profile - Prometheus + Grafana
+  #------------------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v2.54.0
+    profiles: ["observability"]
+    container_name: aide-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    profiles: ["observability"]
+    container_name: aide-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  #------------------------------------------------------------------------------
+  # Lineage Profile - Marquez
+  #------------------------------------------------------------------------------
+  marquez:
+    image: marquezproject/marquez:0.49.0
+    profiles: ["lineage"]
+    container_name: aide-marquez
+    environment:
+      MARQUEZ_PORT: 5000
+      MARQUEZ_ADMIN_PORT: 5001
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    depends_on:
+      marquez-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/v1/namespaces"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  marquez-db:
+    image: postgres:16-alpine
+    profiles: ["lineage"]
+    container_name: aide-marquez-db
+    environment:
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: marquez
+      POSTGRES_DB: marquez
+    volumes:
+      - marquez_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marquez"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  marquez-web:
+    image: marquezproject/marquez-web:0.49.0
+    profiles: ["lineage"]
+    container_name: aide-marquez-web
+    environment:
+      MARQUEZ_HOST: marquez
+      MARQUEZ_PORT: 5000
+    ports:
+      - "3001:3000"
+    depends_on:
+      - marquez
+
+  #------------------------------------------------------------------------------
+  # Streaming Profile - Redpanda
+  #------------------------------------------------------------------------------
+  redpanda:
+    image: redpandadata/redpanda:v24.2.4
+    profiles: ["streaming"]
+    container_name: aide-redpanda
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 1G
+      - --reserve-memory 0M
+      - --overprovisioned
+      - --node-id 0
+      - --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+      - --pandaproxy-addr PLAINTEXT://0.0.0.0:8082
+      - --advertise-pandaproxy-addr PLAINTEXT://localhost:8082
+    ports:
+      - "9092:9092"
+      - "8082:8082"
+      - "9644:9644"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  redpanda-console:
+    image: redpandadata/console:v2.7.0
+    profiles: ["streaming"]
+    container_name: aide-redpanda-console
+    environment:
+      KAFKA_BROKERS: redpanda:29092
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redpanda
+
+  #------------------------------------------------------------------------------
+  # Storage Profile - MinIO (S3-compatible)
+  #------------------------------------------------------------------------------
+  minio:
+    image: minio/minio:RELEASE.2024-09-13T20-26-02Z
+    profiles: ["storage"]
+    container_name: aide-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+#------------------------------------------------------------------------------
+# Volumes
+#------------------------------------------------------------------------------
+volumes:
+  pgvector_data:
+  prometheus_data:
+  grafana_data:
+  marquez_data:
+  redpanda_data:
+  minio_data:
+
+#------------------------------------------------------------------------------
+# Networks
+#------------------------------------------------------------------------------
+networks:
+  default:
+    name: aide-network

@@ -1,0 +1,64 @@
+name: Grade
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'modules/**'
+      - 'aide/**'
+  workflow_dispatch:
+    inputs:
+      module:
+        description: 'Module to grade (e.g., 1.4). Leave empty for all.'
+        required: false
+        default: ''
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  grade:
+    name: Grade Modules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python
+        run: uv python install ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Run grader
+        id: grade
+        run: |
+          if [ -n "${{ github.event.inputs.module }}" ]; then
+            uv run aide-grade test ${{ github.event.inputs.module }}
+          else
+            uv run aide-grade test
+          fi
+
+      - name: Generate progress report
+        run: uv run aide-grade progress
+        continue-on-error: true
+
+      - name: Upload grades
+        uses: actions/upload-artifact@v4
+        with:
+          name: grades
+          path: grades/
+        if: always()
+
+      - name: Post grade summary
+        if: always()
+        run: |
+          echo "## Grade Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ -f PROGRESS_REPORT.md ]; then
+            cat PROGRESS_REPORT.md >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No grades yet. Complete some modules to see results." >> $GITHUB_STEP_SUMMARY
+          fi

@@ -1,0 +1,69 @@
+# BUILD_PROGRESS.md
+
+Live status of the build. Updated at the end of each session.
+
+---
+
+## Done
+
+- **P00-plan**: PLAN.md and BUILD_PROGRESS.md created, committed, pushed to GitHub
+- **P01-scaffold**: Complete repository foundation built:
+  - `pyproject.toml` with extras (models, local-llm, industry, l4)
+  - Makefile with all targets (setup, test, lint, grade, hint, checkpoint, etc.)
+  - `.pre-commit-config.yaml`, `.env.example`, `renovate.json`
+  - `.devcontainer/` and `docker-compose.yml` with profiles
+  - `datasets/generators/` - Northpeak generators with defect catalogue
+  - `datasets/DEFECTS.md` - documented defects
+  - `fakes/` - local fake APIs (wiki, drive, tickets) with pagination, rate limits, auth
+  - `aide/` skeleton with `HashingEmbedder`, `MockLLM`, `MockJudge`, agent-ready scorer
+  - `aide/grade/` - grader CLI (aide-grade)
+  - `tools/` - check_links.py, starter_check.py, strip_solutions.py
+  - `.github/workflows/` - ci, grade, docs, link-check
+  - `.github/ISSUE_TEMPLATE/` and `DISCUSSION_TEMPLATE/`
+  - `mkdocs.yml` and `docs/` - MkDocs Material skeleton with glossary
+  - README.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, LICENSE
+
+---
+
+## Next
+
+- P02-pilot: Build pilot modules (0.1, 1.4, 2.6) end-to-end
+- Then: Remaining L0 modules
+
+---
+
+## Open Issues
+
+- **uv.lock not generated**: Run `uv sync` after installing uv to generate lock file
+- **Generator checksums empty**: Run `make generate && python -m datasets.generators.checksum --update` to populate
+
+---
+
+## Decisions
+
+| ADR | Decision | Date | Notes |
+|-----|----------|------|-------|
+| ADR-001 | **Prefect** for orchestration | 2024-12-18 | Simpler learning curve than Dagster |
+| ADR-002 | **Streamlit** for UI | 2024-12-18 | Single-file Python, built-in chat components |
+| ADR-003 | **GCP** for cloud appendix | 2024-12-18 | Cloud Run scale-to-zero, generous free tier |
+| ADR-004 | **Llama 3.2 3B** (8GB) default, **Mistral 7B** (16GB) alt | 2024-12-18 | Document both options |
+| ADR-005 | **LanceDB** for vector index (FAISS in 4.2 scale lesson) | 2024-12-18 | Simpler API, built-in persistence |
+| — | Hidden tests in **encrypted folder** (main repo) | 2024-12-18 | Simpler than separate private repo |
+| — | **Defer** French translation | 2024-12-18 | Not in initial build; add i18n structure later |
+| — | Instructor dashboard **later** | 2024-12-18 | Build when pilot cohort confirmed |
+| — | License: **MIT** (code) + **CC BY 4.0** (text) | 2024-12-18 | Standard open-source course licensing |
+| — | Community: **GitHub Discussions** | 2024-12-18 | Native to repo, no extra platform |
+| — | Pass: **70/100**, Distinction: **90/100** | 2024-12-18 | Two-tier grading for gates |
+
+---
+
+## Provisional Code to Replace
+
+_Code written as placeholder that will need replacement when the real implementation is built._
+
+| File | Why Provisional | Replace When |
+|------|-----------------|--------------|
+| `fakes/chat.py` | Not implemented | P02 or when needed for 2.2 |
+| `fakes/email.py` | Not implemented | P02 or when needed for 2.2 |
+| `aide/grade/cli.py` | Minimal implementation | P02 when grading system is fully built |
+| `datasets/generators/entities.py` | Missing: suppliers, shipments, events | When needed by specific modules |

@@ -1,0 +1,37 @@
+title: "Show and Tell"
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what you've built! Completed the capstone? Built something cool?
+        We'd love to see it.
+
+  - type: input
+    id: project
+    attributes:
+      label: Project Name
+      description: What did you build?
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Tell us about your project
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Link to your project (GitHub, demo, etc.)
+      placeholder: "https://github.com/..."
+
+  - type: textarea
+    id: learnings
+    attributes:
+      label: Key Learnings
+      description: What did you learn while building this?

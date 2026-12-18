@@ -1,0 +1,73 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":preserveSemverRanges",
+    "schedule:weekly",
+    "group:recommended"
+  ],
+  "labels": ["dependencies"],
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "Group all Python dependencies",
+      "matchManagers": ["pip_requirements", "pip-compile", "poetry", "pep621"],
+      "groupName": "python dependencies",
+      "groupSlug": "python-deps"
+    },
+    {
+      "description": "Group all pre-commit hooks",
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks",
+      "groupSlug": "pre-commit"
+    },
+    {
+      "description": "Group all GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "description": "Pin major versions for stability",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Auto-merge patch updates for dev dependencies",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Critical packages - review carefully",
+      "matchPackagePatterns": [
+        "^polars",
+        "^duckdb",
+        "^pydantic",
+        "^prefect",
+        "^lancedb"
+      ],
+      "stabilityDays": 7,
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "regexManagers": [
+    {
+      "description": "Update Python version in pyproject.toml",
+      "fileMatch": ["^pyproject\\.toml$"],
+      "matchStrings": [
+        "requires-python\\s*=\\s*\">=(?<currentValue>\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "python",
+      "datasourceTemplate": "python-version"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "AI Data Engineer Course",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11",
+      "installTools": true,
+      "installJupyterlab": false
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest",
+      "ppa": true
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "tamasfe.even-better-toml",
+        "yzhang.markdown-all-in-one",
+        "bierner.markdown-mermaid",
+        "redhat.vscode-yaml",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+        "mypy-type-checker.importStrategy": "fromEnvironment",
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/.pytest_cache": true,
+          "**/.mypy_cache": true,
+          "**/.ruff_cache": true
+        }
+      }
+    }
+  },
+  "forwardPorts": [8000, 8501, 9001, 9002, 9003, 9004, 9005],
+  "portsAttributes": {
+    "8000": {"label": "MkDocs"},
+    "8501": {"label": "Streamlit (DocChat)"},
+    "9001": {"label": "Wiki API"},
+    "9002": {"label": "Chat API"},
+    "9003": {"label": "Drive API"},
+    "9004": {"label": "Email API"},
+    "9005": {"label": "Tickets API"}
+  },
+  "postCreateCommand": "pip install uv && uv sync --all-extras && uv run pre-commit install",
+  "containerEnv": {
+    "NORTHPEAK_SEED": "42",
+    "NORTHPEAK_SCALE": "small",
+    "LOG_LEVEL": "INFO"
+  },
+  "remoteUser": "vscode"
+}

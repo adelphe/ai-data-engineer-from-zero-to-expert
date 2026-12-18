@@ -1,0 +1,18 @@
+title: "General Discussion"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome to the AI Data Engineer course discussions!
+
+        This is a place for general discussions about data engineering, AI, and the course.
+        For specific bugs or issues, please open an Issue instead.
+
+  - type: textarea
+    id: topic
+    attributes:
+      label: Discussion Topic
+      description: What would you like to discuss?
+    validations:
+      required: true

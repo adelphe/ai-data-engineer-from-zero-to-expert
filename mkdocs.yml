@@ -1,0 +1,113 @@
+site_name: AI Data Engineer - From Zero to Expert
+site_url: https://ai-data-engineer.github.io/ai-data-engineer-from-zero-to-expert/
+site_description: A hands-on course for building agent-ready data systems
+site_author: AI Data Engineer Course Team
+
+repo_name: ai-data-engineer/course
+repo_url: https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert
+edit_uri: edit/main/docs/
+
+copyright: >
+  Copyright &copy; 2024 AI Data Engineer Course Team.
+  Code is MIT licensed, content is CC BY 4.0.
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - mermaid2
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ai-data-engineer/ai-data-engineer-from-zero-to-expert
+  analytics:
+    provider: google
+    property: G-XXXXXXXXXX  # Replace with actual tracking ID
+  consent:
+    title: Cookie consent
+    description: >-
+      We use cookies to recognize your preferences and measure effectiveness.
+      Your consent helps us improve.
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Placement Test: getting-started/placement.md
+  - Syllabus: syllabus.md
+  - Glossary: glossary.md
+  - Competencies: competencies.md
+  - Decisions:
+    - decisions/index.md
+  - Troubleshooting: troubleshooting.md
+  - Contributing: contributing.md

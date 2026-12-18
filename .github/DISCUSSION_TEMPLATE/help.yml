@@ -1,0 +1,46 @@
+title: "Help Wanted"
+labels: ["help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stuck on a lab? Have a question about a concept? Ask here!
+
+        **Before asking:**
+        - Check the lesson README for explanations
+        - Try `make hint M=<module> N=1` for hints
+        - Search existing discussions
+
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: Which module are you working on?
+      placeholder: "e.g., 1.4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you need help with?
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What I've Tried
+      description: What have you already tried?
+      placeholder: |
+        - Read the lesson README
+        - Used hint tier 1
+        - Searched for similar issues
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code Snippet
+      description: Share relevant code if applicable
+      render: python

@@ -1,0 +1,49 @@
+name: Content Issue
+description: Report an issue with lesson content, documentation, or explanations
+title: "[Content]: "
+labels: ["content", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us improve the course content! Report unclear explanations, typos, outdated information, or suggestions for improvement.
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Where is the issue? (file path or module)
+      placeholder: "e.g., modules/L1/1.4-quality/README.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Issue Type
+      options:
+        - Typo or grammar
+        - Unclear explanation
+        - Outdated information
+        - Missing information
+        - Code example doesn't work
+        - Broken link
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue
+      placeholder: What's wrong or could be improved?
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Fix
+      description: If you have a suggestion for how to fix this, please share it
+      placeholder: How would you improve this?
