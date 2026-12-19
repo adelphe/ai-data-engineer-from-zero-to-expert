@@ -7,9 +7,6 @@ Polars DataFrames and DuckDB SQL queries. Results must match.
 import duckdb
 import polars as pl
 
-from aide.data import compare_results, polars_to_duckdb
-
-
 # =============================================================================
 # Task 1: Total Revenue by Region
 # =============================================================================

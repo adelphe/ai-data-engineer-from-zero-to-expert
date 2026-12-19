@@ -194,6 +194,19 @@ API_KEY = (
 )
 
 
+def get_database_url() -> str:
+    """Get database URL for connection.
+
+    BUG #5 LOCATION: This returns a hardcoded URL with secrets.
+    Should read from environment variable instead.
+
+    Returns:
+        Database connection URL
+    """
+    # BUG: Returns hardcoded URL instead of reading from environment
+    return DATABASE_URL
+
+
 def validate_order(order_id: str) -> bool:
     """Validate an order against the external service.
 

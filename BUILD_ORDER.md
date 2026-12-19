@@ -10,7 +10,7 @@ Run one row per Claude Code session (`/clear` between rows). Tick the box when d
 | ✓ | 4 | P03-module | L0: 0.2, 0.3, 0.4 | |
 | ✓ | 5 | P03-module | L0: 0.5, 0.6 | |
 | ✓ | 6 | P04-gate | G0 Data Detective | |
-| ☐ | 7 | PR-review | L0 | **REVIEW** |
+| ✓ | 7 | PR-review | L0 | **REVIEW** |
 | ☐ | 8 | P03-module | L1: 1.1, 1.2, 1.3 | replaces provisional code from the pilot |
 | ☐ | 9 | P03-module | L1: 1.5 | 1.4 already built in the pilot |
 | ☐ | 10 | P04-gate | G1 Clean Training Set | |

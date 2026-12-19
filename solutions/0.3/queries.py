@@ -9,7 +9,6 @@ import polars as pl
 
 from aide.data import compare_results, duckdb_to_polars, polars_to_duckdb
 
-
 # =============================================================================
 # Task 1: Total Revenue by Region
 # =============================================================================

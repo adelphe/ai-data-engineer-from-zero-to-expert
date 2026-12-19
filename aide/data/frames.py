@@ -47,8 +47,10 @@ def duckdb_to_polars(conn: duckdb.DuckDBPyConnection, query: str) -> pl.DataFram
         >>> df.shape
         (1, 2)
     """
+    # In DuckDB 2.0+, execute() returns the connection with result methods
     result = conn.execute(query)
-    arrow_table = result.fetch_arrow_table()
+    # to_arrow_table() is the method in DuckDB 2.0+
+    arrow_table = result.to_arrow_table()
     return pl.from_arrow(arrow_table)
 
 

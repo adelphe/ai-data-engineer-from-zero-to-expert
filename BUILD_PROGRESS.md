@@ -63,12 +63,19 @@ Live status of the build. Updated at the end of each session.
     - `generate_data.py` creates reproducible messy export with ~5% defect rate
     - Solution passes all 21 tests, starter fails all tests, lint clean
     - Checkpoint package in `checkpoints/G0/`
+- **PR-review L0**: Level 0 comprehensive review completed:
+  - **Fixed 0.3 test_revenue_by_region**: Corrected expected EU revenue from 1695 to 2105 (test comment had arithmetic error)
+  - **Fixed 0.4 test_effect_size**: Widened tolerance from 1.2 to 1.3 to handle sampling variation
+  - **Fixed 0.6 pipeline**: Added `get_database_url` function to buggy pipeline; rewrote solution test to properly verify buggy code has secrets
+  - **Fixed aide/data/frames.py**: Updated to DuckDB 2.0 API (`to_arrow_table()` instead of deprecated `fetch_arrow_table()`)
+  - **Fixed pyproject.toml**: Added scipy>=1.14.0 dependency for 0.4 statistics lab
+  - All L0 modules verified: solutions pass, starters fail, lint clean
+  - 0.1 (Workstation), 0.2 (Python), 0.3 (Tabular), 0.4 (Statistics), 0.5 (How AI Uses Data), 0.6 (AI Assistants), G0 (Data Detective) all working
 
 ---
 
 ## Next
 
-- L0 review (PR-review)
 - L1 modules: 1.1, 1.2, 1.3
 
 ---

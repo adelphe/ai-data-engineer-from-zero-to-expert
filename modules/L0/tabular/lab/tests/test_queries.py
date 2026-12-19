@@ -177,11 +177,11 @@ def test_revenue_by_region(
     assert comparison["match"], f"Results don't match: {comparison['details']}"
 
     # Verify correctness (manual calculation for delivered orders)
-    # EU: 150 + 55 + 445 + 225 + 500 + 320 = 1695
-    # UK: 310 + 180 + 155 = 645
-    # US: 275 + 125 + 175 + 410 + 290 + 230 = 1505
+    # EU (STORE-001): 150 + 55 + 445 + 225 + 410 + 500 + 320 = 2105
+    # UK (STORE-003): 310 + 180 + 155 = 645
+    # US (STORE-002): 275 + 125 + 175 + 290 + 230 = 1095
     eu_revenue = polars_result.filter(pl.col("region") == "EU")["revenue"][0]
-    assert abs(eu_revenue - 1695.0) < 0.01, f"EU revenue incorrect: {eu_revenue}"
+    assert abs(eu_revenue - 2105.0) < 0.01, f"EU revenue incorrect: {eu_revenue}"
 
 
 # =============================================================================
