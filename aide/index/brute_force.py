@@ -163,6 +163,8 @@ class BruteForceIndex:
 
     def get_by_id(self, id_: str) -> tuple[np.ndarray, dict[str, Any]] | None:
         """Get a vector and its metadata by ID."""
+        if self._embeddings is None:
+            return None
         try:
             idx = self._ids.index(id_)
             return self._embeddings[idx], self._metadata[idx]

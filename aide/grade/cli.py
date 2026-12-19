@@ -13,6 +13,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any, cast
 
 import typer
 from rich.console import Console
@@ -39,7 +40,7 @@ def find_module_path(module_id: str) -> Path | None:
     return None
 
 
-def run_pytest(test_path: Path) -> dict:
+def run_pytest(test_path: Path) -> dict[str, Any]:
     """Run pytest and return results."""
     result = subprocess.run(
         [
@@ -61,7 +62,7 @@ def run_pytest(test_path: Path) -> dict:
         # Try to find JSON in output
         for line in result.stdout.split("\n"):
             if line.startswith("{") and "tests" in line:
-                return json.loads(line)
+                return cast(dict[str, Any], json.loads(line))
     except (json.JSONDecodeError, ValueError):
         pass
 
@@ -118,10 +119,10 @@ def test(
     else:
         # Test all modules
         console.print("[blue]Running all tests...[/blue]")
-        result = subprocess.run(
+        proc = subprocess.run(
             [sys.executable, "-m", "pytest", "tests/", "-v"],
         )
-        if result.returncode == 0:
+        if proc.returncode == 0:
             console.print("[green]All tests passed![/green]")
         else:
             console.print("[red]Some tests failed[/red]")
@@ -246,7 +247,7 @@ def progress() -> None:
         f.write("|--------|--------|-------|------------|------|\n")
         for grade in sorted(grades, key=lambda g: g.get("module", "")):
             status = "PASS" if grade.get("passed") else "FAIL"
-            hints = len(grade.get("hints_used", []))
+            hints = str(len(grade.get("hints_used", [])))
             checkpoint = "Yes" if grade.get("checkpoint_used") else "No"
             date = grade.get("timestamp", "")[:10]
             f.write(

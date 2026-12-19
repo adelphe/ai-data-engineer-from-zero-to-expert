@@ -178,6 +178,13 @@ module = [
 ]
 disallow_untyped_defs = false
 
+[[tool.mypy.overrides]]
+module = [
+    "tools.*",
+    "aide.grade.cli",
+]
+disallow_untyped_decorators = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "modules"]
 python_files = ["test_*.py"]

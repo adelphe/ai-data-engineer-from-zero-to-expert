@@ -112,7 +112,7 @@ class AgentReadyScorer:
 
     def _find_files(self, path: Path, patterns: list[str]) -> list[Path]:
         """Find files matching any of the glob patterns."""
-        matches = []
+        matches: list[Path] = []
         for pattern in patterns:
             matches.extend(path.rglob(pattern))
         return list(set(matches))

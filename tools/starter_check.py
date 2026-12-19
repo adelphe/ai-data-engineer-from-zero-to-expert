@@ -82,7 +82,7 @@ def find_modules() -> list[tuple[str, Path, Path | None]]:
     Returns:
         List of (module_id, test_path, solution_path).
     """
-    modules = []
+    modules: list[tuple[str, Path, Path | None]] = []
 
     if not MODULES_DIR.exists():
         return modules
@@ -100,9 +100,8 @@ def find_modules() -> list[tuple[str, Path, Path | None]]:
 
             # Find solution if it exists
             module_id = module_dir.name.split("-")[0]  # e.g., "1.4" from "1.4-quality"
-            solution_path = SOLUTIONS_DIR / module_id
-            if not solution_path.exists():
-                solution_path = None
+            candidate_path = SOLUTIONS_DIR / module_id
+            solution_path: Path | None = candidate_path if candidate_path.exists() else None
 
             modules.append((module_id, test_path, solution_path))
 

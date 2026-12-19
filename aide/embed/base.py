@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, cast
 
 import numpy as np
 
@@ -80,7 +80,7 @@ class BaseEmbedder(ABC):
 
     def embed_single(self, text: str) -> np.ndarray:
         """Embed a single text."""
-        return self.embed([text])[0]
+        return cast(np.ndarray, self.embed([text])[0])
 
     def _normalize(self, embeddings: np.ndarray) -> np.ndarray:
         """Normalize embeddings to unit length."""
@@ -88,4 +88,4 @@ class BaseEmbedder(ABC):
             return embeddings
         norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
         norms = np.maximum(norms, 1e-10)  # Avoid division by zero
-        return embeddings / norms
+        return cast(np.ndarray, embeddings / norms)
