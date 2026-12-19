@@ -1,16 +1,17 @@
 """Base classes for Northpeak data generators."""
 
-from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from datetime import date, datetime, timedelta
-from pathlib import Path
-from typing import Any, Iterator
 import hashlib
 import json
 import random
+from abc import ABC, abstractmethod
+from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
-from faker import Faker
 import numpy as np
+from faker import Faker
 
 from .config import GeneratorConfig
 

@@ -5,7 +5,6 @@ vector and BM25 search, handles filters, and maintains consistency.
 """
 
 import numpy as np
-import pytest
 
 from aide.embed import HashingEmbedder
 
@@ -129,13 +128,12 @@ class TestHybridRetriever:
 
     def test_rrf_fusion(self):
         """RRF fusion correctly combines rankings (15 points)."""
-        from modules.L2.indexing.lab.retrieval import HybridRetriever
-
         # Directly test the RRF combination
         # Create a mock retriever to test _rrf_combine
         from modules.L2.indexing.lab.retrieval import (
             BM25Index,
             BruteForceIndex,
+            HybridRetriever,
         )
 
         retriever = HybridRetriever(

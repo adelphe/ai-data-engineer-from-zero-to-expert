@@ -125,16 +125,16 @@ class MockLLM(BaseLLM):
         self,
         prompt: str,
         system_prompt: str | None = None,
-        temperature: float = 0.0,
-        max_tokens: int = 1000,
+        _temperature: float = 0.0,
+        _max_tokens: int = 1000,
     ) -> LLMResponse:
         """Generate a mock response.
 
         Args:
             prompt: The user prompt.
             system_prompt: Optional system prompt (included in hash).
-            temperature: Ignored (always deterministic).
-            max_tokens: Ignored (uses response_length).
+            _temperature: Ignored (always deterministic).
+            _max_tokens: Ignored (uses response_length).
 
         Returns:
             LLMResponse with mock content.

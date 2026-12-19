@@ -13,7 +13,6 @@ Starts all fake API servers on their respective ports:
 
 import asyncio
 import json
-import os
 import signal
 import sys
 from pathlib import Path
@@ -118,7 +117,7 @@ async def main() -> None:
     await asyncio.gather(*tasks)
 
 
-def signal_handler(sig, frame):
+def signal_handler(_sig, _frame):
     """Handle Ctrl+C gracefully."""
     print("\nShutting down servers...")
     sys.exit(0)

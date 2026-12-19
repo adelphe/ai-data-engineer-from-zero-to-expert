@@ -9,7 +9,6 @@ Usage:
 import json
 import time
 from pathlib import Path
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -66,7 +65,7 @@ def generate(
         inject_defects=inject_defects,
     )
 
-    console.print(f"\n[bold blue]Generating Northpeak data[/bold blue]")
+    console.print("\n[bold blue]Generating Northpeak data[/bold blue]")
     console.print(f"  Scale: {scale.value}")
     console.print(f"  Seed: {seed}")
     console.print(f"  Defects: {'enabled' if inject_defects else 'disabled'}")

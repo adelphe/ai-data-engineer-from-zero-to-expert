@@ -4,7 +4,6 @@ Simulates a file storage system with files, permissions, and change tracking.
 Port: 9003
 """
 
-from datetime import datetime
 from typing import Any
 
 from fastapi import HTTPException, Query, Request
@@ -50,7 +49,7 @@ async def list_files(
     cursor: str | None = Query(None),
     limit: int = Query(100, le=500),
     path_prefix: str | None = Query(None),
-    recursive: bool = Query(True),
+    _recursive: bool = Query(True),
 ) -> PaginatedResponse:
     """List files with pagination."""
     user = request.state.user
@@ -136,7 +135,7 @@ async def get_file_permissions(request: Request, file_id: str) -> dict[str, Any]
 
 @app.get("/changes", response_model=PaginatedResponse)
 async def get_changes(
-    request: Request,
+    _request: Request,
     cursor: str | None = Query(None),
     limit: int = Query(100, le=500),
 ) -> PaginatedResponse:

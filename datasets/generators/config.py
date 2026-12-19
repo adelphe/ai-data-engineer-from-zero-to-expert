@@ -1,15 +1,13 @@
 """Configuration for Northpeak Outfitters data generators."""
 
+import os
 from dataclasses import dataclass, field
 from datetime import date
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
-from typing import Literal
-
-import os
 
 
-class Scale(str, Enum):
+class Scale(StrEnum):
     """Data generation scale."""
 
     SMALL = "small"  # Labs, seconds to generate

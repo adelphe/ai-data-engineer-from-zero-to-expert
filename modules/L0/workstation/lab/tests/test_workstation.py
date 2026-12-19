@@ -7,8 +7,6 @@ you can implement simple functions following the test-driven workflow.
 import tempfile
 from pathlib import Path
 
-import pytest
-
 
 class TestHelloDataEngineer:
     """Test the hello() function (25 points)."""

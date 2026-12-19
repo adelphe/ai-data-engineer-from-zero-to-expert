@@ -13,7 +13,6 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -77,7 +76,7 @@ def run_pytest(test_path: Path) -> dict:
 
 @app.command()
 def test(
-    module: Optional[str] = typer.Argument(None, help="Module ID (e.g., 1.4)"),
+    module: str | None = typer.Argument(None, help="Module ID (e.g., 1.4)"),
 ) -> None:
     """Run tests and generate grade report."""
     GRADES_DIR.mkdir(exist_ok=True)

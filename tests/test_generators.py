@@ -1,12 +1,11 @@
 """Tests for the Northpeak data generators."""
 
-import pytest
 
 from datasets.generators import (
-    GeneratorConfig,
-    Scale,
-    ProductGenerator,
     CustomerGenerator,
+    GeneratorConfig,
+    ProductGenerator,
+    Scale,
     StoreGenerator,
 )
 

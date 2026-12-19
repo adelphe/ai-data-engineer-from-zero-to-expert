@@ -7,7 +7,6 @@ or pass data based on freshness, volume, and business rule checks.
 from datetime import datetime, timedelta
 
 import polars as pl
-import pytest
 
 
 class TestFreshnessCheck:

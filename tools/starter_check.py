@@ -131,7 +131,7 @@ def check() -> None:
         if solution_path:
             sol_passed, sol_failed, sol_total = run_tests(test_path, cwd=solution_path)
         else:
-            sol_passed, sol_failed, sol_total = 0, 0, 0
+            sol_passed, _sol_failed, sol_total = 0, 0, 0
 
         # Determine status
         if starter_total == 0:

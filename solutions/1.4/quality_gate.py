@@ -142,21 +142,24 @@ class VolumeCheck:
             )
 
         # Check percentage drop
-        if self.previous_count is not None and self.max_drop_pct is not None:
-            if self.previous_count > 0:
-                drop_pct = (self.previous_count - row_count) / self.previous_count
-                if drop_pct > self.max_drop_pct:
-                    return CheckResult(
-                        passed=False,
-                        name=self.name,
-                        message=f"Row count dropped {drop_pct:.1%}, max allowed {self.max_drop_pct:.1%}",
-                        details={
-                            "row_count": row_count,
-                            "previous_count": self.previous_count,
-                            "drop_pct": drop_pct,
-                            "max_drop_pct": self.max_drop_pct,
-                        },
-                    )
+        if (
+            self.previous_count is not None
+            and self.max_drop_pct is not None
+            and self.previous_count > 0
+        ):
+            drop_pct = (self.previous_count - row_count) / self.previous_count
+            if drop_pct > self.max_drop_pct:
+                return CheckResult(
+                    passed=False,
+                    name=self.name,
+                    message=f"Row count dropped {drop_pct:.1%}, max allowed {self.max_drop_pct:.1%}",
+                    details={
+                        "row_count": row_count,
+                        "previous_count": self.previous_count,
+                        "drop_pct": drop_pct,
+                        "max_drop_pct": self.max_drop_pct,
+                    },
+                )
 
         return CheckResult(
             passed=True,

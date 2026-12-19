@@ -48,10 +48,7 @@ def should_exclude(path: Path) -> bool:
     for exclude in EXCLUDE_DIRS:
         if exclude in path.parts:
             return True
-    for pattern in EXCLUDE_FILES:
-        if path.match(pattern):
-            return True
-    return False
+    return any(path.match(pattern) for pattern in EXCLUDE_FILES)
 
 
 def copy_tree(src: Path, dst: Path) -> None:

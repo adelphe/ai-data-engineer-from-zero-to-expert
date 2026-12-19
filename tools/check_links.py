@@ -10,15 +10,12 @@ Usage:
 """
 
 import re
-import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import NamedTuple
-from urllib.parse import urlparse
 
 import typer
 from rich.console import Console
-from rich.progress import Progress, TaskID
+from rich.progress import Progress
 from rich.table import Table
 
 app = typer.Typer(help="Check links in course documentation")
@@ -241,7 +238,7 @@ def check(
     ok_count = sum(1 for r in results if r.status == "ok")
     skipped_count = sum(1 for r in results if r.status == "skipped")
 
-    console.print(f"\n[bold]Summary:[/bold]")
+    console.print("\n[bold]Summary:[/bold]")
     console.print(f"  Total links: {len(results)}")
     console.print(f"  [green]OK: {ok_count}[/green]")
     console.print(f"  [red]Broken: {broken_count}[/red]")

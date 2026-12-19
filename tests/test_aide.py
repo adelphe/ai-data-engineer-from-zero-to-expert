@@ -1,9 +1,8 @@
 """Basic tests for the aide package."""
 
 import numpy as np
-import pytest
 
-from aide import HashingEmbedder, MockLLM, MockJudge
+from aide import HashingEmbedder, MockJudge, MockLLM
 
 
 class TestHashingEmbedder:

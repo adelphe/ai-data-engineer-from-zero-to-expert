@@ -40,7 +40,7 @@ def load_data(tickets: list[dict[str, Any]]) -> None:
 
 @app.get("/tickets", response_model=PaginatedResponse)
 async def list_tickets(
-    request: Request,
+    _request: Request,
     cursor: str | None = Query(None),
     limit: int = Query(100, le=500),
     status: str | None = Query(None),
@@ -61,8 +61,8 @@ async def list_tickets(
                 t for t in tickets
                 if datetime.fromisoformat(t["updated_at"]) >= since
             ]
-        except ValueError:
-            raise HTTPException(400, "Invalid updated_since format")
+        except ValueError as err:
+            raise HTTPException(400, "Invalid updated_since format") from err
 
     # Sort by updated_at
     tickets.sort(key=lambda t: t["updated_at"], reverse=True)
@@ -82,7 +82,7 @@ async def list_tickets(
 
 
 @app.get("/tickets/{ticket_id}")
-async def get_ticket(request: Request, ticket_id: str) -> dict[str, Any]:
+async def get_ticket(_request: Request, ticket_id: str) -> dict[str, Any]:
     """Get a single ticket with messages."""
     if ticket_id not in TICKETS:
         raise HTTPException(404, "Ticket not found")
@@ -94,7 +94,7 @@ async def get_ticket(request: Request, ticket_id: str) -> dict[str, Any]:
 
 @app.get("/tickets/{ticket_id}/messages")
 async def get_ticket_messages(
-    request: Request,
+    _request: Request,
     ticket_id: str,
     cursor: str | None = Query(None),
     limit: int = Query(100, le=500),

@@ -46,12 +46,8 @@ def check_permission(user: dict, page: dict) -> bool:
 
     # User role - check group membership
     level = page["permissions"]["level"]
-    if level == "public":
-        return True
-    if level == "internal":
-        return True
-    # For restricted/confidential, check groups
-    return False  # Simplified
+    # For restricted/confidential, check groups (simplified)
+    return level in ("public", "internal")
 
 
 @app.get("/pages", response_model=PaginatedResponse)
@@ -75,8 +71,8 @@ async def list_pages(
                 p for p in accessible
                 if datetime.fromisoformat(p["updated_at"]) >= since
             ]
-        except ValueError:
-            raise HTTPException(400, "Invalid updated_since format")
+        except ValueError as err:
+            raise HTTPException(400, "Invalid updated_since format") from err
 
     # Sort by updated_at
     accessible.sort(key=lambda p: p["updated_at"], reverse=True)

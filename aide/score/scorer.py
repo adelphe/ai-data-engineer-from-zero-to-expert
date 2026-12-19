@@ -212,7 +212,7 @@ class AgentReadyScorer:
 
         # Print missing items
         all_missing = []
-        for foundation, items in scorecard.missing.items():
+        for _foundation, items in scorecard.missing.items():
             all_missing.extend(items)
 
         if all_missing:
