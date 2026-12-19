@@ -34,12 +34,21 @@ Live status of the build. Updated at the end of each session.
   - Solution passes, starter fails, lint clean, runtime <1s
   - **Lint/type cleanup**: Fixed all ruff lint errors, applied ruff format, resolved mypy type errors across codebase
   - CI now passing (lint, format, mypy, tests)
+- **P03-module-0.3-0.4**: Modules 0.3 and 0.4 built:
+  - **Module 0.3 (Tabular Data with Polars & DuckDB)**: Full lesson on DataFrames, lazy evaluation, Parquet vs CSV, SQL essentials, semantic clarity (F3)
+    - `aide/data/` package with `polars_to_duckdb`, `duckdb_to_polars`, `compare_results`, `schema_to_dict`
+    - Lab: 10 business questions in Polars and SQL, verify results match (100 points)
+    - 10 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
+  - **Module 0.4 (Statistics You Actually Need)**: Full lesson on distributions, percentiles, hypothesis testing, effect size, base rates, drift preview
+    - `aide/stats/` package with `describe_column`, `compare_distributions`, `compute_effect_size`, `is_change_significant`
+    - Lab: Compare two weeks of orders, determine if change is real (100 points)
+    - 9 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
 
 ---
 
 ## Next
 
-- Remaining L0 modules (0.3, 0.4, 0.5, 0.6)
+- Remaining L0 modules (0.5, 0.6)
 - G0 Data Detective gate
 
 ---

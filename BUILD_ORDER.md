@@ -7,7 +7,7 @@ Run one row per Claude Code session (`/clear` between rows). Tick the box when d
 | ✓ | 1 | P00-plan | Write `PLAN.md` | **REVIEW** the plan, answer its questions, reply "go" |
 | ✓ | 2 | P01-scaffold | Tooling, generators, fakes, grader, CI, docs skeleton | |
 | ✓ | 3 | P02-pilot | Modules 0.1, 1.4, 2.6 end to end | **REVIEW** carefully: tone, depth, difficulty. Edit `specs/01` if needed before going on |
-| ☐ | 4 | P03-module | L0: 0.2, 0.3, 0.4 | |
+| ✓ | 4 | P03-module | L0: 0.2, 0.3, 0.4 | |
 | ☐ | 5 | P03-module | L0: 0.5, 0.6 | |
 | ☐ | 6 | P04-gate | G0 Data Detective | |
 | ☐ | 7 | PR-review | L0 | **REVIEW** |
