@@ -156,6 +156,7 @@ Understanding exact search helps you debug approximate search later:
 # aide/index/brute_force.py
 import numpy as np
 
+
 class BruteForceIndex:
     """Exact nearest neighbor search."""
 
@@ -213,8 +214,8 @@ class HybridRetriever:
 
     def search(self, query_embedding, query_text, k: int = 10, filters: dict | None = None):
         # Get results from both indexes (fetch more for better fusion)
-        vector_results = self.vector_index.search(query_embedding, k=k*3, filters=filters)
-        bm25_results = self.bm25_index.search(query_text, k=k*3, filters=filters)
+        vector_results = self.vector_index.search(query_embedding, k=k * 3, filters=filters)
+        bm25_results = self.bm25_index.search(query_text, k=k * 3, filters=filters)
 
         # Combine with RRF
         scores = {}
@@ -245,6 +246,7 @@ def upsert(self, chunks: list[Chunk]):
 
     # Add new versions
     self.add(chunks)
+
 
 def delete(self, chunk_ids: list[str]) -> int:
     """Delete chunks from both indexes."""
@@ -317,16 +319,18 @@ pinecone.init(api_key="...")
 index = pinecone.Index("northpeak-articles")
 
 # Upsert
-index.upsert(vectors=[
-    {"id": "article-1", "values": embedding.tolist(), "metadata": {"source": "returns.md"}}
-])
+index.upsert(
+    vectors=[
+        {"id": "article-1", "values": embedding.tolist(), "metadata": {"source": "returns.md"}}
+    ]
+)
 
 # Query with filter
 results = index.query(
     vector=query_embedding.tolist(),
     top_k=10,
     filter={"source": {"$eq": "returns.md"}},
-    include_metadata=True
+    include_metadata=True,
 )
 ```
 
@@ -362,9 +366,7 @@ from lancedb.embeddings import get_registry
 db = lancedb.connect("northpeak.lance")
 
 # Create table with embeddings
-table = db.create_table("articles", data=[
-    {"id": "article-1", "text": "...", "vector": embedding}
-])
+table = db.create_table("articles", data=[{"id": "article-1", "text": "...", "vector": embedding}])
 
 # Search
 results = table.search(query_embedding).limit(10).to_list()

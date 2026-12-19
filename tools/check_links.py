@@ -28,7 +28,7 @@ SCAN_DIRS = ["docs", "modules", "projects", "README.md", "CONTRIBUTING.md"]
 MARKDOWN_EXTENSIONS = {".md", ".markdown"}
 
 # Link patterns
-MARKDOWN_LINK_PATTERN = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+MARKDOWN_LINK_PATTERN = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 HTML_LINK_PATTERN = re.compile(r'href=["\']([^"\']+)["\']')
 
 
@@ -71,12 +71,8 @@ def check_internal_link(source_file: Path, target: str) -> LinkResult:
     if not target_path:
         # Anchor-only link
         if anchor:
-            return LinkResult(
-                str(source_file), "", target, "ok", "Anchor-only link"
-            )
-        return LinkResult(
-            str(source_file), "", target, "broken", "Empty link"
-        )
+            return LinkResult(str(source_file), "", target, "ok", "Anchor-only link")
+        return LinkResult(str(source_file), "", target, "broken", "Empty link")
 
     # Resolve relative path
     if target_path.startswith("/"):
@@ -90,23 +86,18 @@ def check_internal_link(source_file: Path, target: str) -> LinkResult:
     try:
         resolved = resolved.resolve()
     except OSError:
-        return LinkResult(
-            str(source_file), "", target, "broken", "Invalid path"
-        )
+        return LinkResult(str(source_file), "", target, "broken", "Invalid path")
 
     # Check if file exists
     if not resolved.exists():
-        return LinkResult(
-            str(source_file), "", target, "broken", f"File not found: {resolved}"
-        )
+        return LinkResult(str(source_file), "", target, "broken", f"File not found: {resolved}")
 
     # Check anchor if present
     if anchor and resolved.suffix in MARKDOWN_EXTENSIONS:
         content = resolved.read_text(encoding="utf-8", errors="replace")
         # Convert anchor to heading pattern
         heading_pattern = re.compile(
-            r'^#+\s+' + re.escape(anchor.replace("-", " ")),
-            re.IGNORECASE | re.MULTILINE
+            r"^#+\s+" + re.escape(anchor.replace("-", " ")), re.IGNORECASE | re.MULTILINE
         )
         if not heading_pattern.search(content):
             # Also check for explicit anchors
@@ -116,9 +107,7 @@ def check_internal_link(source_file: Path, target: str) -> LinkResult:
                     str(source_file), "", target, "broken", f"Anchor not found: {anchor}"
                 )
 
-    return LinkResult(
-        str(source_file), "", target, "ok", ""
-    )
+    return LinkResult(str(source_file), "", target, "ok", "")
 
 
 def check_external_link(source_file: Path, target: str) -> LinkResult:
@@ -128,21 +117,15 @@ def check_external_link(source_file: Path, target: str) -> LinkResult:
 
         response = httpx.head(target, timeout=10, follow_redirects=True)
         if response.status_code < 400:
-            return LinkResult(
-                str(source_file), "", target, "ok", f"HTTP {response.status_code}"
-            )
+            return LinkResult(str(source_file), "", target, "ok", f"HTTP {response.status_code}")
         else:
             return LinkResult(
                 str(source_file), "", target, "broken", f"HTTP {response.status_code}"
             )
     except ImportError:
-        return LinkResult(
-            str(source_file), "", target, "skipped", "httpx not available"
-        )
+        return LinkResult(str(source_file), "", target, "skipped", "httpx not available")
     except Exception as e:
-        return LinkResult(
-            str(source_file), "", target, "broken", str(e)
-        )
+        return LinkResult(str(source_file), "", target, "broken", str(e))
 
 
 def is_external_url(target: str) -> bool:

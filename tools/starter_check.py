@@ -32,7 +32,9 @@ def run_tests(test_path: Path, cwd: Path | None = None) -> tuple[int, int, int]:
     """
     result = subprocess.run(
         [
-            sys.executable, "-m", "pytest",
+            sys.executable,
+            "-m",
+            "pytest",
             str(test_path),
             "-v",
             "--tb=no",
@@ -51,6 +53,7 @@ def run_tests(test_path: Path, cwd: Path | None = None) -> tuple[int, int, int]:
     failed = 0
 
     import re
+
     match = re.search(r"(\d+) passed", output)
     if match:
         passed = int(match.group(1))

@@ -57,10 +57,7 @@ async def list_tickets(
     if updated_since:
         try:
             since = datetime.fromisoformat(updated_since.replace("Z", "+00:00"))
-            tickets = [
-                t for t in tickets
-                if datetime.fromisoformat(t["updated_at"]) >= since
-            ]
+            tickets = [t for t in tickets if datetime.fromisoformat(t["updated_at"]) >= since]
         except ValueError as err:
             raise HTTPException(400, "Invalid updated_since format") from err
 

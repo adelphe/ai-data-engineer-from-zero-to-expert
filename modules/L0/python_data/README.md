@@ -57,6 +57,7 @@ Type hints make your code self-documenting and catch bugs before runtime:
 def calculate_total(items, quantity):
     return sum(items) * quantity
 
+
 # With types: Crystal clear
 def calculate_total(items: list[float], quantity: int) -> float:
     return sum(items) * quantity
@@ -67,13 +68,14 @@ Modern Python (3.10+) has clean syntax for common patterns:
 ```python
 from typing import Optional
 
+
 # Union types
 def parse_id(value: str | int) -> int:
     return int(value)
 
+
 # Optional (same as str | None)
-def find_customer(name: str) -> Optional[str]:
-    ...
+def find_customer(name: str) -> Optional[str]: ...
 ```
 
 ### Dataclasses: Structured Data Without Boilerplate
@@ -84,6 +86,7 @@ When you need a container for related data, `dataclass` removes the ceremony:
 from dataclasses import dataclass
 from datetime import date
 
+
 @dataclass
 class Supplier:
     id: str
@@ -91,6 +94,7 @@ class Supplier:
     country: str
     lead_time_days: int
     is_active: bool = True
+
 
 # Automatic __init__, __repr__, __eq__
 supplier = Supplier("SUP-001", "Alpine Gear", "Austria", 14)
@@ -102,17 +106,18 @@ For external data with validation needs, Pydantic adds runtime type checking:
 ```python
 from pydantic import BaseModel, EmailStr, field_validator
 
+
 class Supplier(BaseModel):
     id: str
     name: str
     contact_email: EmailStr
     lead_time_days: int
 
-    @field_validator('lead_time_days')
+    @field_validator("lead_time_days")
     @classmethod
     def validate_lead_time(cls, v):
         if v < 1 or v > 365:
-            raise ValueError('Lead time must be 1-365 days')
+            raise ValueError("Lead time must be 1-365 days")
         return v
 ```
 
@@ -126,6 +131,7 @@ def read_large_file(path):
     with open(path) as f:
         for line in f:
             yield line.strip()
+
 
 # Memory usage stays constant regardless of file size
 for line in read_large_file("huge_file.csv"):
@@ -179,6 +185,7 @@ def read_suppliers_bad(path):
             pass  # Silently skip bad lines
     return suppliers
 
+
 # GOOD: Explicit handling - problems are visible
 def read_suppliers_good(path):
     suppliers = []
@@ -205,19 +212,19 @@ First, let's see what we're dealing with. Create a test file with encoding issue
 
 ```python
 # Create a test file with mixed encodings
-test_content = b'id,name,country\n'
-test_content += b'1,Alpine Gear,Austria\n'
-test_content += b'2,M\xf6ller GmbH,Germany\n'  # Latin-1 encoded ö
-test_content += b'3,Fjord Equipment,Norway\n'
+test_content = b"id,name,country\n"
+test_content += b"1,Alpine Gear,Austria\n"
+test_content += b"2,M\xf6ller GmbH,Germany\n"  # Latin-1 encoded ö
+test_content += b"3,Fjord Equipment,Norway\n"
 
-with open('test_suppliers.csv', 'wb') as f:
+with open("test_suppliers.csv", "wb") as f:
     f.write(test_content)
 ```
 
 If you try to read this with default UTF-8:
 
 ```python
-with open('test_suppliers.csv', encoding='utf-8') as f:
+with open("test_suppliers.csv", encoding="utf-8") as f:
     print(f.read())  # UnicodeDecodeError!
 ```
 
@@ -240,9 +247,10 @@ logger = logging.getLogger(__name__)
 DEFAULT_ENCODING_FALLBACKS = [
     "utf-8",
     "utf-8-sig",  # UTF-8 with BOM
-    "latin-1",    # ISO-8859-1
-    "cp1252",     # Windows-1252
+    "latin-1",  # ISO-8859-1
+    "cp1252",  # Windows-1252
 ]
+
 
 class RobustReader:
     """Read files with encoding fallback and graceful error handling."""
@@ -322,6 +330,7 @@ Real CSV files have quoted fields, embedded commas, and other complexity. Let's 
 ```python
 import csv
 from io import StringIO
+
 
 def read_suppliers(path: Path) -> tuple[list[dict], list[str]]:
     """Read supplier CSV with robust encoding handling."""
@@ -452,7 +461,7 @@ if "\ufffd" in content:
 data = f.read()  # Loads entire file
 
 # GOOD
-for line in f:   # Processes one line at a time
+for line in f:  # Processes one line at a time
     yield line
 ```
 

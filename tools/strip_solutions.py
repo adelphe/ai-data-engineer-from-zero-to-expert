@@ -72,12 +72,14 @@ def copy_tree(src: Path, dst: Path) -> None:
 def strip(
     output: Path = typer.Option(
         Path("learner-template"),
-        "--output", "-o",
+        "--output",
+        "-o",
         help="Output directory for learner template",
     ),
     force: bool = typer.Option(
         False,
-        "--force", "-f",
+        "--force",
+        "-f",
         help="Overwrite existing output directory",
     ),
 ) -> None:

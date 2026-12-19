@@ -218,7 +218,9 @@ The `aide/` package is the shared toolkit that learners grow module by module. E
 class RobustReader:
     def __init__(self, encoding_fallbacks: list[str] = None): ...
     def read_lines(self, path: Path) -> Iterator[tuple[int, str, list[str]]]: ...
+
     # yields (line_num, content, warnings)
+
 
 # aide/data/manifest.py (1.1)
 @dataclass
@@ -231,14 +233,18 @@ class DatasetManifest:
     splits: dict[str, SplitInfo]
     card: DatasetCard
 
+
 class LeakageFreeSplitter:
-    def split(self, df: pl.DataFrame, group_col: str, time_col: str,
-              ratios: tuple[float, float, float]) -> dict[str, pl.DataFrame]: ...
+    def split(
+        self, df: pl.DataFrame, group_col: str, time_col: str, ratios: tuple[float, float, float]
+    ) -> dict[str, pl.DataFrame]: ...
+
 
 # aide/ingest/base.py (1.2)
 class IncrementalIngester(Protocol):
     def ingest(self, source: Source, checkpoint: Checkpoint | None) -> IngestResult: ...
     def resume(self, checkpoint: Checkpoint) -> IngestResult: ...
+
 
 @dataclass
 class IngestResult:
@@ -246,29 +252,37 @@ class IngestResult:
     checkpoint: Checkpoint
     ingested_at: datetime
 
+
 # aide/quality/gate.py (1.4)
 class QualityGate:
     def __init__(self, checks: list[Check], fail_action: FailAction = FailAction.BLOCK): ...
     def run(self, df: pl.DataFrame) -> GateResult: ...
+
     # GateResult: passed, failed_checks, quarantined_rows
+
 
 class FreshnessCheck(Check):
     def __init__(self, max_age: timedelta, timestamp_col: str): ...
 
+
 class VolumeCheck(Check):
     def __init__(self, min_rows: int, max_drop_pct: float): ...
+
 
 class SchemaCheck(Check):
     def __init__(self, expected_schema: pa.Schema): ...
 
+
 class BusinessRuleCheck(Check):
     def __init__(self, name: str, expr: pl.Expr): ...
+
 
 # aide/version/cas.py (1.5)
 class ContentAddressedStore:
     def snapshot(self, path: Path) -> str: ...  # returns content hash
     def checkout(self, hash: str, dest: Path) -> None: ...
     def diff(self, hash1: str, hash2: str) -> list[Change]: ...
+
 
 # aide/embed/base.py (0.5, 2.5)
 class Embedder(Protocol):
@@ -278,37 +292,49 @@ class Embedder(Protocol):
     @property
     def model_id(self) -> str: ...
 
+
 class HashingEmbedder(Embedder):
     """Deterministic embedder for testing. No model needed."""
+
     def __init__(self, dimension: int = 384, seed: int = 42): ...
+
 
 class SentenceTransformerEmbedder(Embedder):
     """Real embedder using sentence-transformers."""
+
     def __init__(self, model_name: str = "all-MiniLM-L6-v2"): ...
+
 
 class CachingEmbedder(Embedder):
     """Wraps any embedder with a cache; re-embeds only changed content."""
+
     def __init__(self, embedder: Embedder, cache_path: Path): ...
+
 
 # aide/index/hybrid.py (2.6)
 class HybridRetriever:
-    def __init__(self, vector_index: VectorIndex, bm25_index: BM25Index,
-                 alpha: float = 0.5): ...
-    def search(self, query: str, k: int = 10,
-               filters: dict | None = None) -> list[SearchResult]: ...
+    def __init__(self, vector_index: VectorIndex, bm25_index: BM25Index, alpha: float = 0.5): ...
+    def search(
+        self, query: str, k: int = 10, filters: dict | None = None
+    ) -> list[SearchResult]: ...
     def upsert(self, chunks: list[Chunk]) -> None: ...
     def delete(self, chunk_ids: list[str]) -> None: ...
 
+
 class VectorIndex(Protocol):
     def add(self, embeddings: np.ndarray, ids: list[str], metadata: list[dict]): ...
-    def search(self, query_embedding: np.ndarray, k: int, filters: dict | None) -> list[tuple[str, float]]: ...
+    def search(
+        self, query_embedding: np.ndarray, k: int, filters: dict | None
+    ) -> list[tuple[str, float]]: ...
+
 
 # aide/rag/service.py (2.7)
 class RAGService:
-    def __init__(self, retriever: HybridRetriever, llm: LLM,
-                 reranker: Reranker | None = None): ...
-    def answer(self, query: str, conversation: list[Turn] | None = None,
-               max_tokens: int = 2000) -> RAGResponse: ...
+    def __init__(self, retriever: HybridRetriever, llm: LLM, reranker: Reranker | None = None): ...
+    def answer(
+        self, query: str, conversation: list[Turn] | None = None, max_tokens: int = 2000
+    ) -> RAGResponse: ...
+
 
 @dataclass
 class RAGResponse:
@@ -318,6 +344,7 @@ class RAGResponse:
     freshness: datetime
     not_found: bool
 
+
 @dataclass
 class Citation:
     chunk_id: str
@@ -326,25 +353,32 @@ class Citation:
     start_char: int
     end_char: int
 
+
 # aide/eval/harness.py (3.1)
 class EvalHarness:
     def __init__(self, golden_set: GoldenSet, metrics: list[Metric]): ...
     def run(self, retriever: HybridRetriever) -> EvalReport: ...
 
+
 class Metric(Protocol):
     name: str
+
     def compute(self, predictions: list, references: list) -> float: ...
 
+
 # Included metrics: RecallAtK, MRR, NDCG, Groundedness, Faithfulness
+
 
 # aide/drift/detector.py (3.3)
 class DriftDetector:
     def __init__(self, baseline: DriftBaseline): ...
     def detect(self, current: pl.DataFrame) -> list[DriftAlert]: ...
 
+
 def psi(expected: np.ndarray, actual: np.ndarray, bins: int = 10) -> float: ...
 def ks_statistic(a: np.ndarray, b: np.ndarray) -> float: ...
 def embedding_drift(baseline_centroid: np.ndarray, current_embeddings: np.ndarray) -> float: ...
+
 
 # aide/lineage/emitter.py (3.4)
 class LineageEmitter:
@@ -353,13 +387,16 @@ class LineageEmitter:
     def query_upstream(self, dataset: str) -> list[Dataset]: ...
     def query_downstream(self, dataset: str) -> list[Dataset]: ...
 
+
 # aide/context/server.py (3.8)
 class ContextLayerServer:
     """MCP server exposing governed data tools to agents."""
+
     def __init__(self, catalog: Catalog, semantic_layer: SemanticLayer): ...
     def get_metric(self, name: str, filters: dict, as_of: datetime | None) -> MetricResponse: ...
     def get_entity(self, entity: str, id: str) -> EntityResponse: ...
     def search_docs(self, query: str, k: int) -> list[DocResult]: ...
+
 
 @dataclass
 class MetricResponse:
@@ -371,6 +408,7 @@ class MetricResponse:
     quality_status: QualityStatus
     lineage_id: str
 
+
 # aide/agent/safety.py (4.9)
 @dataclass
 class Action:
@@ -381,22 +419,27 @@ class Action:
     required_freshness: timedelta | None
     required_permissions: list[str]
 
+
 class ActionCatalog:
     def register(self, action: Action) -> None: ...
     def can_execute(self, action_name: str, context: ActionContext) -> ActionDecision: ...
+
 
 class ApprovalQueue:
     def submit(self, action: str, payload: dict, timeout: timedelta) -> str: ...  # ticket_id
     def approve(self, ticket_id: str, approver: str) -> None: ...
     def reject(self, ticket_id: str, approver: str, reason: str) -> None: ...
 
+
 class AuditLog:
     def log(self, event: AuditEvent) -> None: ...
     def query(self, filters: AuditFilters) -> list[AuditEvent]: ...
 
+
 # aide/score/scorer.py (1.5, all gates)
 class AgentReadyScorer:
     def score(self, pipeline_dir: Path) -> Scorecard: ...
+
 
 @dataclass
 class Scorecard:
@@ -404,6 +447,7 @@ class Scorecard:
     evidence: dict[str, list[str]]
     missing: dict[str, list[str]]
     overall: Literal["not_ready", "basic", "ready", "production"]
+
 
 # aide/grade/cli.py (0.1)
 # Typer CLI: aide-grade
@@ -484,6 +528,7 @@ class GeneratorConfig:
     months: int = 18
     inject_defects: bool = True
     defect_rate: float = 0.02  # 2% of records have defects
+
 
 SCALE_MULTIPLIERS = {
     "small": 1,
@@ -599,6 +644,7 @@ class Permission:
     principal: str  # user_id, group_id, or "public"
     level: Literal["read", "write", "admin"]
     inherited: bool  # from parent folder/space
+
 
 # Permission changes are logged with timestamps
 # Sync must track permission changes alongside content

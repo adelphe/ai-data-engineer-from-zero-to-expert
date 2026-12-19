@@ -1,6 +1,5 @@
 """Tests for the Northpeak data generators."""
 
-
 from datasets.generators import (
     CustomerGenerator,
     GeneratorConfig,
@@ -158,9 +157,7 @@ class TestDefectInjection:
         generator = ProductGenerator(config)
 
         # Sample many times
-        defect_count = sum(
-            1 for _ in range(1000) if generator.should_inject_defect()
-        )
+        defect_count = sum(1 for _ in range(1000) if generator.should_inject_defect())
 
         # Should be roughly 50% with some variance
         assert 400 < defect_count < 600

@@ -141,10 +141,7 @@ assert len(issues) > 0, "Should detect encoding problems"
 # Example: Business rule validation
 from aide.quality import BusinessRuleCheck
 
-check = BusinessRuleCheck(
-    "valid_discount",
-    pl.col("discount") <= 0.4
-)
+check = BusinessRuleCheck("valid_discount", pl.col("discount") <= 0.4)
 result = check.run(orders_df)
 assert len(result.violations) > 0
 ```

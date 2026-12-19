@@ -67,10 +67,7 @@ async def list_pages(
     if updated_since:
         try:
             since = datetime.fromisoformat(updated_since.replace("Z", "+00:00"))
-            accessible = [
-                p for p in accessible
-                if datetime.fromisoformat(p["updated_at"]) >= since
-            ]
+            accessible = [p for p in accessible if datetime.fromisoformat(p["updated_at"]) >= since]
         except ValueError as err:
             raise HTTPException(400, "Invalid updated_since format") from err
 
@@ -159,12 +156,14 @@ async def create_page(request: Request) -> dict[str, Any]:
     }
 
     PAGES[page_id] = page
-    PAGE_HISTORY[page_id] = [{
-        "version": 1,
-        "content": page["content"],
-        "author": page["author"],
-        "updated_at": page["updated_at"],
-    }]
+    PAGE_HISTORY[page_id] = [
+        {
+            "version": 1,
+            "content": page["content"],
+            "author": page["author"],
+            "updated_at": page["updated_at"],
+        }
+    ]
 
     return page
 
@@ -193,12 +192,14 @@ async def update_page(request: Request, page_id: str) -> dict[str, Any]:
 
     # Add to history
     history = PAGE_HISTORY.get(page_id, [])
-    history.append({
-        "version": len(history) + 1,
-        "content": page["content"],
-        "author": user["user_id"],
-        "updated_at": page["updated_at"],
-    })
+    history.append(
+        {
+            "version": len(history) + 1,
+            "content": page["content"],
+            "author": user["user_id"],
+            "updated_at": page["updated_at"],
+        }
+    )
     PAGE_HISTORY[page_id] = history
 
     return page

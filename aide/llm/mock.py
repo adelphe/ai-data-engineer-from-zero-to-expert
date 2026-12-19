@@ -105,10 +105,26 @@ class MockLLM(BaseLLM):
 
         # Word bank for generating responses
         words = [
-            "the", "data", "system", "process", "analysis", "result",
-            "based", "on", "information", "provided", "context",
-            "relevant", "findings", "indicate", "that", "approach",
-            "methodology", "output", "input", "transformation",
+            "the",
+            "data",
+            "system",
+            "process",
+            "analysis",
+            "result",
+            "based",
+            "on",
+            "information",
+            "provided",
+            "context",
+            "relevant",
+            "findings",
+            "indicate",
+            "that",
+            "approach",
+            "methodology",
+            "output",
+            "input",
+            "transformation",
         ]
 
         # Generate pseudo-random words

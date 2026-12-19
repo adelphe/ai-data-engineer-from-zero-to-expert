@@ -115,14 +115,10 @@ class HybridRetriever:
         fetch_k = k * 3
 
         if query_embedding is not None:
-            vector_results = self.vector_index.search(
-                query_embedding, k=fetch_k, filters=filters
-            )
+            vector_results = self.vector_index.search(query_embedding, k=fetch_k, filters=filters)
 
         if query_text:
-            bm25_results = self.bm25_index.search(
-                query_text, k=fetch_k, filters=filters
-            )
+            bm25_results = self.bm25_index.search(query_text, k=fetch_k, filters=filters)
 
         # Combine using RRF
         combined_scores = self._rrf_combine(vector_results, bm25_results)
@@ -136,12 +132,14 @@ class HybridRetriever:
         for chunk_id in sorted_ids:
             chunk = self._chunks.get(chunk_id)
             if chunk:
-                results.append(SearchResult(
-                    chunk_id=chunk_id,
-                    score=combined_scores[chunk_id],
-                    text=chunk.text,
-                    metadata=chunk.metadata,
-                ))
+                results.append(
+                    SearchResult(
+                        chunk_id=chunk_id,
+                        score=combined_scores[chunk_id],
+                        text=chunk.text,
+                        metadata=chunk.metadata,
+                    )
+                )
 
         return results
 

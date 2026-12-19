@@ -26,11 +26,13 @@ def load_data(files: list[dict[str, Any]]) -> None:
     """Load files from generator output."""
     for f in files:
         FILES[f["id"]] = f
-        CHANGES.append({
-            "type": "created",
-            "file_id": f["id"],
-            "timestamp": f["created_at"],
-        })
+        CHANGES.append(
+            {
+                "type": "created",
+                "file_id": f["id"],
+                "timestamp": f["created_at"],
+            }
+        )
 
 
 def check_permission(user: dict, file: dict) -> bool:

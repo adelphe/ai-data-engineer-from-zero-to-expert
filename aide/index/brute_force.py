@@ -67,9 +67,7 @@ class BruteForceIndex:
             embeddings = embeddings.reshape(1, -1)
 
         if embeddings.shape[1] != self._dimension:
-            raise ValueError(
-                f"Expected dimension {self._dimension}, got {embeddings.shape[1]}"
-            )
+            raise ValueError(f"Expected dimension {self._dimension}, got {embeddings.shape[1]}")
 
         # Normalize for cosine similarity
         if self._metric == "cosine":

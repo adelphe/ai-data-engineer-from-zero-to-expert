@@ -19,6 +19,7 @@ Use the `@dataclass` decorator from `dataclasses`:
 ```python
 from dataclasses import dataclass
 
+
 @dataclass
 class Supplier:
     # fields go here
@@ -33,6 +34,7 @@ class Supplier:
 ```python
 from dataclasses import dataclass
 
+
 @dataclass
 class Supplier:
     id: str
@@ -40,6 +42,7 @@ class Supplier:
     country: str
     lead_time_days: int
     is_active: bool = True
+
 
 suppliers = [
     Supplier("SUP-001", "Alpine Gear", "Austria", 14),
@@ -91,9 +94,10 @@ def filter_active_lines(lines):
         stripped = line.strip()
         if not stripped:  # Skip blank
             continue
-        if stripped.startswith('#'):  # Skip comments
+        if stripped.startswith("#"):  # Skip comments
             continue
         yield stripped
+
 
 # Test
 test_input = [
@@ -142,33 +146,30 @@ from pydantic import BaseModel, EmailStr, field_validator
 ```python
 from pydantic import BaseModel, EmailStr, field_validator, ValidationError
 
+
 class Supplier(BaseModel):
     id: str
     name: str
     email: EmailStr
     lead_time_days: int
 
-    @field_validator('id')
+    @field_validator("id")
     @classmethod
     def id_must_start_with_sup(cls, v):
-        if not v.startswith('SUP-'):
-            raise ValueError('ID must start with SUP-')
+        if not v.startswith("SUP-"):
+            raise ValueError("ID must start with SUP-")
         return v
 
-    @field_validator('lead_time_days')
+    @field_validator("lead_time_days")
     @classmethod
     def lead_time_in_range(cls, v):
         if not 1 <= v <= 365:
-            raise ValueError('Lead time must be 1-365 days')
+            raise ValueError("Lead time must be 1-365 days")
         return v
 
+
 # Valid
-s1 = Supplier(
-    id="SUP-001",
-    name="Alpine Gear",
-    email="contact@alpine.com",
-    lead_time_days=14
-)
+s1 = Supplier(id="SUP-001", name="Alpine Gear", email="contact@alpine.com", lead_time_days=14)
 print(s1)
 
 # Invalid ID
@@ -237,6 +238,7 @@ def process_supplier_file(path):
 from aide.io import RobustReader
 from pathlib import Path
 
+
 def process_supplier_file(path: Path) -> tuple[list[dict], list[str]]:
     """Process a supplier CSV file with error handling."""
     reader = RobustReader(skip_blank_lines=True)
@@ -253,7 +255,7 @@ def process_supplier_file(path: Path) -> tuple[list[dict], list[str]]:
             continue
 
         # Try to parse
-        fields = content.split(',')
+        fields = content.split(",")
 
         if len(fields) != 3:
             errors.append(f"Line {line_num}: Expected 3 fields, got {len(fields)}")
@@ -269,13 +271,16 @@ def process_supplier_file(path: Path) -> tuple[list[dict], list[str]]:
             errors.append(f"Line {line_num}: Empty name")
             continue
 
-        suppliers.append({
-            'id': id_.strip(),
-            'name': name.strip(),
-            'country': country.strip(),
-        })
+        suppliers.append(
+            {
+                "id": id_.strip(),
+                "name": name.strip(),
+                "country": country.strip(),
+            }
+        )
 
     return suppliers, errors
+
 
 # Test
 # Create test file first:

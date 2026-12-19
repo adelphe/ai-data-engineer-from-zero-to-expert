@@ -207,7 +207,9 @@ class AgentReadyScorer:
             print(f"{foundation} {name:<20} {score}/3      {evidence_str}")
 
         print("-" * 50)
-        print(f"{'Overall':<25} {scorecard.total_score}/{scorecard.max_score}     {scorecard.overall.upper()}")
+        print(
+            f"{'Overall':<25} {scorecard.total_score}/{scorecard.max_score}     {scorecard.overall.upper()}"
+        )
         print()
 
         # Print missing items

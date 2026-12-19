@@ -174,9 +174,7 @@ def test_handles_control_chars(file_with_control_chars):
 
     # Find line with control chars (not the tab line)
     control_warnings = [
-        (ln, c, w)
-        for ln, c, w in results
-        if any("control" in warning.lower() for warning in w)
+        (ln, c, w) for ln, c, w in results if any("control" in warning.lower() for warning in w)
     ]
 
     assert len(control_warnings) > 0, "Should detect control characters"

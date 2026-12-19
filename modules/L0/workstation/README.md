@@ -131,6 +131,7 @@ Automated tests verify your code works correctly. When you change code, tests ca
 def test_addition():
     assert 1 + 1 == 2  # This passes
 
+
 def test_broken():
     assert 1 + 1 == 3  # This fails with a clear message
 ```

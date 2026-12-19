@@ -43,7 +43,9 @@ def run_pytest(test_path: Path) -> dict:
     """Run pytest and return results."""
     result = subprocess.run(
         [
-            sys.executable, "-m", "pytest",
+            sys.executable,
+            "-m",
+            "pytest",
             str(test_path),
             "--tb=short",
             "-v",
@@ -184,6 +186,7 @@ def checkpoint(
 
     # Copy checkpoint files to aide/
     import shutil
+
     for file in checkpoint_path.iterdir():
         if file.is_file():
             dest = Path("aide") / file.name
@@ -246,7 +249,9 @@ def progress() -> None:
             hints = len(grade.get("hints_used", []))
             checkpoint = "Yes" if grade.get("checkpoint_used") else "No"
             date = grade.get("timestamp", "")[:10]
-            f.write(f"| {grade.get('module', '?')} | {status} | {hints} | {checkpoint} | {date} |\n")
+            f.write(
+                f"| {grade.get('module', '?')} | {status} | {hints} | {checkpoint} | {date} |\n"
+            )
 
     console.print(f"\nReport saved to {report_path}")
 

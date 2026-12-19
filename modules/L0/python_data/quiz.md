@@ -7,8 +7,7 @@
 What is wrong with this function signature?
 
 ```python
-def parse_supplier(data: dict) -> Supplier | None:
-    ...
+def parse_supplier(data: dict) -> Supplier | None: ...
 ```
 
 A) Nothing, it's correct

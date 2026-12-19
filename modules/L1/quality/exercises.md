@@ -51,29 +51,20 @@ Write the code to create this gate.
 
 ```python
 from datetime import timedelta
-from aide.quality import (
-    QualityGate, FreshnessCheck, VolumeCheck, BusinessRuleCheck, FailAction
-)
+from aide.quality import QualityGate, FreshnessCheck, VolumeCheck, BusinessRuleCheck, FailAction
 import polars as pl
 
 gate = QualityGate(
     checks=[
-        FreshnessCheck(
-            max_age=timedelta(hours=6),
-            timestamp_col="updated_at"
-        ),
+        FreshnessCheck(max_age=timedelta(hours=6), timestamp_col="updated_at"),
         VolumeCheck(
             min_rows=1000,
             max_drop_pct=0.1,
-            previous_count=yesterday_count  # from metadata
+            previous_count=yesterday_count,  # from metadata
         ),
-        BusinessRuleCheck(
-            "positive_prices",
-            pl.col("price") > 0,
-            "All prices must be positive"
-        ),
+        BusinessRuleCheck("positive_prices", pl.col("price") > 0, "All prices must be positive"),
     ],
-    fail_action=FailAction.BLOCK
+    fail_action=FailAction.BLOCK,
 )
 ```
 
@@ -118,7 +109,7 @@ Given this quarantine result:
 
 ```python
 result = gate.run(orders_df)
-print(f"Clean: {len(result.clean_df)}")      # 9,847
+print(f"Clean: {len(result.clean_df)}")  # 9,847
 print(f"Quarantined: {len(result.quarantine_df)}")  # 153
 print(result.quarantine_reasons)
 # {
@@ -153,9 +144,7 @@ for rule, count in rule_counts.most_common():
 
 # 2. Find rows with multiple failures
 multi_failures = {
-    row: reasons
-    for row, reasons in result.quarantine_reasons.items()
-    if len(reasons) > 1
+    row: reasons for row, reasons in result.quarantine_reasons.items() if len(reasons) > 1
 }
 print(f"\nRows failing multiple rules: {len(multi_failures)}")
 
@@ -164,7 +153,9 @@ print("\n=== Quarantine Summary ===")
 print(f"Total rows: {len(result.clean_df) + len(result.quarantine_df)}")
 print(f"Clean rows: {len(result.clean_df)}")
 print(f"Quarantined: {len(result.quarantine_df)}")
-print(f"Quarantine rate: {len(result.quarantine_df) / (len(result.clean_df) + len(result.quarantine_df)):.2%}")
+print(
+    f"Quarantine rate: {len(result.quarantine_df) / (len(result.clean_df) + len(result.quarantine_df)):.2%}"
+)
 ```
 
 </details>

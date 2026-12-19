@@ -46,9 +46,7 @@ class RateLimiter:
         window_start = now - 60  # 1 minute window
 
         # Clean old requests
-        self.requests[client_id] = [
-            t for t in self.requests[client_id] if t > window_start
-        ]
+        self.requests[client_id] = [t for t in self.requests[client_id] if t > window_start]
 
         if len(self.requests[client_id]) >= self.config.requests_per_minute:
             oldest = min(self.requests[client_id])

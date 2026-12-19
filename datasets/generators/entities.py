@@ -78,8 +78,8 @@ class ProductGenerator(BaseGenerator):
                     ["duplicate_id", "encoding_error", "invalid_price", "schema_drift"]
                 )
                 if defect_type == "encoding_error":
-                    record["name"] = record["name"].encode("latin-1").decode(
-                        "utf-8", errors="replace"
+                    record["name"] = (
+                        record["name"].encode("latin-1").decode("utf-8", errors="replace")
                     )
                 elif defect_type == "invalid_price":
                     record["price"] = -abs(record["price"])  # Negative price
@@ -204,13 +204,15 @@ class OrderGenerator(BaseGenerator):
                 line_total = quantity * unit_price * (1 - discount)
                 total += line_total
 
-                items.append({
-                    "product_id": product_id,
-                    "quantity": quantity,
-                    "unit_price": round(unit_price, 2),
-                    "discount": round(discount, 4),
-                    "line_total": round(line_total, 2),
-                })
+                items.append(
+                    {
+                        "product_id": product_id,
+                        "quantity": quantity,
+                        "unit_price": round(unit_price, 2),
+                        "discount": round(discount, 4),
+                        "line_total": round(line_total, 2),
+                    }
+                )
 
             status = self.random_choice(statuses)
 
@@ -498,22 +500,24 @@ class SupplierGenerator(BaseGenerator):
 
             # Inject encoding defects
             if self.should_inject_defect():
-                defect_type = self.random_choice([
-                    "latin1_encoding",
-                    "mixed_encoding",
-                    "control_chars",
-                ])
+                defect_type = self.random_choice(
+                    [
+                        "latin1_encoding",
+                        "mixed_encoding",
+                        "control_chars",
+                    ]
+                )
                 if defect_type == "latin1_encoding":
                     # Simulate Latin-1 encoded text read as UTF-8
                     with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
-                        record["company_name"] = record["company_name"].encode(
-                            "utf-8"
-                        ).decode("latin-1")
+                        record["company_name"] = (
+                            record["company_name"].encode("utf-8").decode("latin-1")
+                        )
                 elif defect_type == "mixed_encoding":
                     # Add characters that look garbled
-                    record["notes"] = "Lieferung nach Mönchengladbach".encode(
-                        "latin-1"
-                    ).decode("utf-8", errors="replace")
+                    record["notes"] = "Lieferung nach Mönchengladbach".encode("latin-1").decode(
+                        "utf-8", errors="replace"
+                    )
                 elif defect_type == "control_chars":
                     # Add problematic control characters
                     record["notes"] = "Note\x00with\x1fnull\x7fchars"
@@ -539,15 +543,20 @@ class SupplierGenerator(BaseGenerator):
             # Add some bad lines at specific positions
             bad_lines = [
                 (5, "SUP-BAD1,Missing fields"),  # Missing fields
-                (12, "SUP-BAD2,Company Name,Country,Code,Name,Email,30,1000,4.5,true,Note,ExtraField"),  # Extra field
+                (
+                    12,
+                    "SUP-BAD2,Company Name,Country,Code,Name,Email,30,1000,4.5,true,Note,ExtraField",
+                ),  # Extra field
                 (20, ""),  # Empty line
-                (25, "SUP-BAD3,Company with \"unescaped quotes,Country"),  # Malformed quotes
+                (25, 'SUP-BAD3,Company with "unescaped quotes,Country'),  # Malformed quotes
                 (30, "SUP-BAD4,Truncated li"),  # Truncated line
             ]
 
         with open(path, "w", encoding="utf-8", newline="") as f:
             # Write header
-            f.write("id,company_name,country,country_code,contact_name,contact_email,lead_time_days,min_order_value,rating,is_active,notes\n")
+            f.write(
+                "id,company_name,country,country_code,contact_name,contact_email,lead_time_days,min_order_value,rating,is_active,notes\n"
+            )
 
             line_num = 1
             bad_line_dict = dict(bad_lines)
@@ -561,7 +570,9 @@ class SupplierGenerator(BaseGenerator):
                 # Write the actual record
                 values = [
                     str(record["id"]),
-                    f'"{record["company_name"]}"' if "," in record["company_name"] else record["company_name"],
+                    f'"{record["company_name"]}"'
+                    if "," in record["company_name"]
+                    else record["company_name"],
                     f'"{record["country"]}"',
                     record["country_code"],
                     f'"{record["contact_name"]}"',

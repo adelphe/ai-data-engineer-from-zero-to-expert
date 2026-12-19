@@ -18,10 +18,12 @@ class TestFreshnessCheck:
 
         # Data from 48 hours ago
         stale_time = datetime.now() - timedelta(hours=48)
-        df = pl.DataFrame({
-            "id": [1, 2, 3],
-            "updated_at": [stale_time, stale_time, stale_time],
-        })
+        df = pl.DataFrame(
+            {
+                "id": [1, 2, 3],
+                "updated_at": [stale_time, stale_time, stale_time],
+            }
+        )
 
         check = FreshnessCheck(
             max_age=timedelta(hours=24),
@@ -38,10 +40,12 @@ class TestFreshnessCheck:
 
         # Fresh data from 1 hour ago
         fresh_time = datetime.now() - timedelta(hours=1)
-        df = pl.DataFrame({
-            "id": [1, 2, 3],
-            "updated_at": [fresh_time, fresh_time, fresh_time],
-        })
+        df = pl.DataFrame(
+            {
+                "id": [1, 2, 3],
+                "updated_at": [fresh_time, fresh_time, fresh_time],
+            }
+        )
 
         check = FreshnessCheck(
             max_age=timedelta(hours=24),
@@ -86,10 +90,12 @@ class TestBusinessRuleCheck:
         """BusinessRuleCheck identifies rows that violate the rule (15 points)."""
         from modules.L1.quality.lab.quality_gate import BusinessRuleCheck
 
-        df = pl.DataFrame({
-            "id": [1, 2, 3, 4, 5],
-            "discount": [0.1, 0.2, 0.5, 0.3, 0.6],  # 0.5 and 0.6 violate
-        })
+        df = pl.DataFrame(
+            {
+                "id": [1, 2, 3, 4, 5],
+                "discount": [0.1, 0.2, 0.5, 0.3, 0.6],  # 0.5 and 0.6 violate
+            }
+        )
 
         check = BusinessRuleCheck(
             name="discount_cap",
@@ -104,13 +110,17 @@ class TestBusinessRuleCheck:
         """BusinessRuleCheck returns indices of failing rows (10 points)."""
         from modules.L1.quality.lab.quality_gate import BusinessRuleCheck
 
-        df = pl.DataFrame({
-            "order_date": ["2024-01-01", "2024-01-02", "2024-01-03"],
-            "delivery_date": ["2024-01-05", "2023-12-01", "2024-01-10"],  # Row 1 is bad
-        }).with_columns([
-            pl.col("order_date").str.to_date(),
-            pl.col("delivery_date").str.to_date(),
-        ])
+        df = pl.DataFrame(
+            {
+                "order_date": ["2024-01-01", "2024-01-02", "2024-01-03"],
+                "delivery_date": ["2024-01-05", "2023-12-01", "2024-01-10"],  # Row 1 is bad
+            }
+        ).with_columns(
+            [
+                pl.col("order_date").str.to_date(),
+                pl.col("delivery_date").str.to_date(),
+            ]
+        )
 
         check = BusinessRuleCheck(
             name="delivery_after_order",
@@ -135,10 +145,12 @@ class TestQualityGate:
             VolumeCheck,
         )
 
-        df = pl.DataFrame({
-            "id": list(range(50)),  # Enough rows
-            "discount": [0.1] * 45 + [0.9] * 5,  # 5 violations
-        })
+        df = pl.DataFrame(
+            {
+                "id": list(range(50)),  # Enough rows
+                "discount": [0.1] * 45 + [0.9] * 5,  # 5 violations
+            }
+        )
 
         gate = QualityGate(
             checks=[
@@ -161,10 +173,12 @@ class TestQualityGate:
             QualityGate,
         )
 
-        df = pl.DataFrame({
-            "id": [1, 2, 3, 4, 5],
-            "discount": [0.1, 0.9, 0.2, 0.8, 0.3],  # Rows 1, 3 violate (indices 1, 3)
-        })
+        df = pl.DataFrame(
+            {
+                "id": [1, 2, 3, 4, 5],
+                "discount": [0.1, 0.9, 0.2, 0.8, 0.3],  # Rows 1, 3 violate (indices 1, 3)
+            }
+        )
 
         gate = QualityGate(
             checks=[
@@ -197,11 +211,13 @@ class TestIntegration:
         )
 
         fresh_time = datetime.now() - timedelta(hours=1)
-        df = pl.DataFrame({
-            "id": list(range(100)),
-            "updated_at": [fresh_time] * 100,
-            "discount": [0.1] * 100,
-        })
+        df = pl.DataFrame(
+            {
+                "id": list(range(100)),
+                "updated_at": [fresh_time] * 100,
+                "discount": [0.1] * 100,
+            }
+        )
 
         gate = QualityGate(
             checks=[

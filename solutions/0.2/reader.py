@@ -94,9 +94,7 @@ class RobustReader:
 
                 # Check for replacement characters (indicates encoding issues)
                 if "\ufffd" in content:
-                    line_warnings.append(
-                        "Line contains replacement characters (encoding issue)"
-                    )
+                    line_warnings.append("Line contains replacement characters (encoding issue)")
 
                 # Check for null bytes
                 if "\x00" in content:
@@ -106,9 +104,7 @@ class RobustReader:
                 # Check for control characters (except tab)
                 control_chars = [c for c in content if ord(c) < 32 and c not in "\t"]
                 if control_chars:
-                    line_warnings.append(
-                        f"Line contains {len(control_chars)} control character(s)"
-                    )
+                    line_warnings.append(f"Line contains {len(control_chars)} control character(s)")
                     content = "".join(c for c in content if ord(c) >= 32 or c == "\t")
 
                 # Check line length

@@ -19,11 +19,14 @@ class TestBruteForceIndex:
         index = BruteForceIndex(dimension=4)
 
         # Add vectors
-        embeddings = np.array([
-            [1.0, 0.0, 0.0, 0.0],
-            [0.0, 1.0, 0.0, 0.0],
-            [0.9, 0.1, 0.0, 0.0],  # Similar to first
-        ], dtype=np.float32)
+        embeddings = np.array(
+            [
+                [1.0, 0.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0, 0.0],
+                [0.9, 0.1, 0.0, 0.0],  # Similar to first
+            ],
+            dtype=np.float32,
+        )
         ids = ["doc-1", "doc-2", "doc-3"]
         index.add(embeddings, ids)
 
@@ -41,11 +44,14 @@ class TestBruteForceIndex:
 
         index = BruteForceIndex(dimension=4)
 
-        embeddings = np.array([
-            [1.0, 0.0, 0.0, 0.0],
-            [0.9, 0.1, 0.0, 0.0],
-            [0.8, 0.2, 0.0, 0.0],
-        ], dtype=np.float32)
+        embeddings = np.array(
+            [
+                [1.0, 0.0, 0.0, 0.0],
+                [0.9, 0.1, 0.0, 0.0],
+                [0.8, 0.2, 0.0, 0.0],
+            ],
+            dtype=np.float32,
+        )
         ids = ["doc-1", "doc-2", "doc-3"]
         metadata = [
             {"source": "returns"},

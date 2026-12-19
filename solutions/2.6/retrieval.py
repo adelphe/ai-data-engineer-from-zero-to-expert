@@ -289,12 +289,14 @@ class HybridRetriever:
         for chunk_id in sorted_ids:
             chunk = self._chunks.get(chunk_id)
             if chunk:
-                results.append(SearchResult(
-                    chunk_id=chunk_id,
-                    score=combined[chunk_id],
-                    text=chunk.text,
-                    metadata=chunk.metadata,
-                ))
+                results.append(
+                    SearchResult(
+                        chunk_id=chunk_id,
+                        score=combined[chunk_id],
+                        text=chunk.text,
+                        metadata=chunk.metadata,
+                    )
+                )
 
         return results
 

@@ -150,7 +150,9 @@ class FreshnessCheck(BaseCheck):
             name=self.name,
             message=f"Data age: {age}, max allowed: {self.max_age}",
             details={
-                "most_recent": most_recent.isoformat() if hasattr(most_recent, "isoformat") else str(most_recent),
+                "most_recent": most_recent.isoformat()
+                if hasattr(most_recent, "isoformat")
+                else str(most_recent),
                 "reference_time": reference.isoformat(),
                 "age_seconds": age.total_seconds(),
                 "max_age_seconds": self.max_age.total_seconds(),
@@ -274,11 +276,13 @@ class SchemaCheck(BaseCheck):
             if col not in actual_schema:
                 missing_cols.append(col)
             elif actual_schema[col] != expected_type:
-                type_mismatches.append({
-                    "column": col,
-                    "expected": str(expected_type),
-                    "actual": str(actual_schema[col]),
-                })
+                type_mismatches.append(
+                    {
+                        "column": col,
+                        "expected": str(expected_type),
+                        "actual": str(actual_schema[col]),
+                    }
+                )
 
         extra_cols = []
         if not self.allow_extra_columns:

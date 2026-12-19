@@ -125,9 +125,7 @@ class RobustReader:
         )
         return self.encoding_fallbacks[0], warnings
 
-    def read_lines(
-        self, path: Path
-    ) -> Iterator[tuple[int, str, list[str]]]:
+    def read_lines(self, path: Path) -> Iterator[tuple[int, str, list[str]]]:
         """Read lines from a file with robust error handling.
 
         Yields tuples of (line_number, content, warnings) for each line.
@@ -164,9 +162,7 @@ class RobustReader:
 
                 # Check for replacement characters (indicates encoding issues)
                 if "\ufffd" in content:
-                    line_warnings.append(
-                        "Line contains replacement characters (encoding issue)"
-                    )
+                    line_warnings.append("Line contains replacement characters (encoding issue)")
 
                 # Check for null bytes or control characters
                 if "\x00" in content:
@@ -176,13 +172,9 @@ class RobustReader:
                 # Check for other problematic control characters (except tab)
                 control_chars = [c for c in content if ord(c) < 32 and c not in "\t"]
                 if control_chars:
-                    line_warnings.append(
-                        f"Line contains {len(control_chars)} control character(s)"
-                    )
+                    line_warnings.append(f"Line contains {len(control_chars)} control character(s)")
                     # Remove control characters for clean processing
-                    content = "".join(
-                        c for c in content if ord(c) >= 32 or c == "\t"
-                    )
+                    content = "".join(c for c in content if ord(c) >= 32 or c == "\t")
 
                 # Check line length
                 if len(content) > self.max_line_length:

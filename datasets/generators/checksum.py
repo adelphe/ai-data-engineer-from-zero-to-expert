@@ -50,9 +50,7 @@ def save_expected_checksums(checksums: dict) -> None:
 
 @app.command()
 def verify(
-    output_dir: Path = typer.Option(
-        Path("datasets/generated"), help="Output directory to check"
-    ),
+    output_dir: Path = typer.Option(Path("datasets/generated"), help="Output directory to check"),
 ) -> None:
     """Verify generator output matches expected checksums."""
     expected = load_expected_checksums()
@@ -84,11 +82,13 @@ def verify(
     for entity, expected_hash in expected["checksums"].items():
         actual_hash = actual["checksums"].get(entity)
         if actual_hash != expected_hash:
-            mismatches.append({
-                "entity": entity,
-                "expected": expected_hash,
-                "actual": actual_hash,
-            })
+            mismatches.append(
+                {
+                    "entity": entity,
+                    "expected": expected_hash,
+                    "actual": actual_hash,
+                }
+            )
 
     if mismatches:
         console.print("\n[red]Checksum verification FAILED[/red]")
@@ -106,9 +106,7 @@ def verify(
 
 @app.command()
 def update(
-    output_dir: Path = typer.Option(
-        Path("datasets/generated"), help="Output directory"
-    ),
+    output_dir: Path = typer.Option(Path("datasets/generated"), help="Output directory"),
 ) -> None:
     """Update expected checksums after intentional generator changes."""
     console.print("[blue]Generating data and updating checksums...[/blue]")

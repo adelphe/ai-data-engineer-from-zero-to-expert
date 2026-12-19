@@ -127,6 +127,7 @@ import polars as pl
 @dataclass
 class CheckResult:
     """Result of running a single check."""
+
     passed: bool
     name: str
     message: str
@@ -292,9 +293,7 @@ Let's use the gate on Northpeak order data.
 
 ```python
 from datetime import timedelta
-from aide.quality import (
-    QualityGate, FreshnessCheck, VolumeCheck, BusinessRuleCheck, FailAction
-)
+from aide.quality import QualityGate, FreshnessCheck, VolumeCheck, BusinessRuleCheck, FailAction
 import polars as pl
 
 # Define checks
@@ -432,6 +431,7 @@ Pandera provides a declarative way to define schemas with more complex validatio
 ```python
 import pandera.polars as pa
 
+
 class OrderSchema(pa.DataFrameModel):
     order_id: int = pa.Field(gt=0)
     total: float = pa.Field(ge=0)
@@ -440,6 +440,7 @@ class OrderSchema(pa.DataFrameModel):
     @pa.check("total")
     def total_matches_items(cls, total: pl.Series, items_sum: pl.Series) -> pl.Series:
         return total.eq(items_sum)
+
 
 # Validate
 OrderSchema.validate(df)
