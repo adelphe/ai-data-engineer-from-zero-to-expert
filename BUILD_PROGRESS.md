@@ -43,13 +43,33 @@ Live status of the build. Updated at the end of each session.
     - `aide/stats/` package with `describe_column`, `compare_distributions`, `compute_effect_size`, `is_change_significant`
     - Lab: Compare two weeks of orders, determine if change is real (100 points)
     - 9 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
+- **P03-module-0.5-0.6**: Modules 0.5 and 0.6 built:
+  - **Module 0.5 (How AI Uses Data)**: Full lesson on tokens, LLMs, embeddings, vector similarity, training vs inference vs retrieval, garbage-in-garbage-out
+    - `FAQGenerator` added to `datasets/generators/entities.py` with semantic clusters for shipping, returns, product care, account, sizing, warranty
+    - Lab: Embed FAQ entries with HashingEmbedder, predict and verify nearest neighbors (100 points)
+    - 11 tests, 3-tier hints, exercises, quiz with 8 Qs + 2 spaced review
+    - Solution passes, starter fails, lint clean
+  - **Module 0.6 (Working with AI Coding Assistants)**: Full lesson on AI code failure patterns, test-first review, secrets hygiene, AI_USAGE.md
+    - Buggy pipeline (`order_pipeline.py`) with 5 subtle bugs: wrong aggregation, boundary error, edge case, wrong param name, hardcoded secrets
+    - Lab: Find and fix 5 bugs, write tests that expose them, document in AI_USAGE.md (100 points)
+    - 6 tests (students write), 3-tier hints, exercises, quiz with 8 Qs + 2 spaced review
+    - Buggy code correctly fails all tests, fixed solution passes
+- **P04-gate-G0**: Gate G0 (Data Detective) built:
+  - **Gate G0 (Data Detective)**: Level 0 cumulative assessment integrating skills from modules 0.1–0.6
+    - `modules/L0/G0_data_detective/` with README, LAB, quiz, 3-tier hints
+    - Lab: Profile a messy Northpeak export with Polars and SQL, generate findings report
+    - 8 tasks: structure profiling, completeness analysis, duplicate detection, encoding issues, business rules, outliers, SQL verification, report generation
+    - 21 tests (100 points), health score calculation, recommendation system
+    - `generate_data.py` creates reproducible messy export with ~5% defect rate
+    - Solution passes all 21 tests, starter fails all tests, lint clean
+    - Checkpoint package in `checkpoints/G0/`
 
 ---
 
 ## Next
 
-- Remaining L0 modules (0.5, 0.6)
-- G0 Data Detective gate
+- L0 review (PR-review)
+- L1 modules: 1.1, 1.2, 1.3
 
 ---
 

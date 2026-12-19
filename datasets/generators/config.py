@@ -70,6 +70,7 @@ BASE_COUNTS = {
     "drive_files": 100,
     "emails": 500,
     "events": 5000,
+    "faqs": 50,  # FAQ entries for 0.5 lab
 }
 
 

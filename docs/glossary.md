@@ -6,6 +6,9 @@ This glossary defines key terms used throughout the course. Terms are organized 
 
 ## A
 
+### AI_USAGE.md
+A documentation file recording how AI tools were used in a project: what was generated, what was modified, and how it was verified.
+
 ### Agent
 An AI system that can take actions autonomously based on data and instructions. Agents need reliable data foundations to make good decisions.
 
@@ -32,6 +35,9 @@ A segment of a document created by splitting for embedding. Chunk size and overl
 A storage system where data is identified by its hash rather than a name. Enables versioning and deduplication.
 
 ### Context Layer
+
+### Cosine Similarity
+A measure of similarity between two vectors based on the angle between them. Range: -1 to 1. Used for comparing embeddings in semantic search.
 The API surface that agents use to access governed data. Implements access control, freshness checks, and lineage tracking.
 
 ## D
@@ -73,6 +79,9 @@ A curated dataset of questions and expected answers used for evaluation.
 In RAG evaluation, groundedness measures whether claims in the answer are supported by the retrieved context.
 
 ## H
+
+### Hallucinated API
+Generated code that uses functions or parameters that don't exist in the actual library version, often because the AI was trained on outdated documentation.
 
 ### HITL (Human-in-the-Loop)
 A pattern where humans review or approve AI decisions before execution. Essential for high-risk agent actions.
@@ -156,16 +165,31 @@ A model that re-scores retrieved documents for better ranking. Typically more ac
 
 ## S
 
+### Secrets Hygiene
+Practices for handling credentials: use environment variables, run secret scanners, never paste secrets into AI prompts.
+
+### Semantic Error
+Code that is syntactically correct but doesn't match intended behavior. Compiles and runs but produces wrong results.
+
 ### Semantic Layer
 A business abstraction over raw data that provides consistent metric definitions and entity relationships.
+
+### Semantic Search
+Finding documents based on meaning rather than exact keyword matching. Powered by embeddings and vector similarity.
 
 ### Spaced Repetition
 A learning technique where material is reviewed at increasing intervals. Incorporated into quizzes.
 
 ## T
 
+### Test-First Review
+Review methodology where you write tests for expected behavior before examining AI-generated code. Ensures verification against requirements, not against the code itself.
+
 ### Time Travel
 The ability to query data as of a specific point in time. Provided by lakehouse formats like Iceberg.
+
+### Token
+A unit of text processed by a language model, typically a word or subword. Count varies by tokenizer.
 
 ### TTL (Time To Live)
 The maximum age of data before it's considered stale.

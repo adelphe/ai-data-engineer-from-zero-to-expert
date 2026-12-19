@@ -664,3 +664,248 @@ class MetricGenerator(BaseGenerator):
         ]
 
         yield from metrics
+
+
+class FAQGenerator(BaseGenerator):
+    """Generate FAQ entries for Northpeak Outfitters help center.
+
+    This generator creates FAQ entries with questions and answers about
+    common customer topics. The FAQs are designed for the 0.5 lab on
+    embeddings and semantic similarity search.
+
+    The generator creates clusters of semantically similar FAQs:
+    - Shipping and delivery questions
+    - Returns and refunds questions
+    - Product care and maintenance questions
+    - Account and payment questions
+    - Size and fit questions
+    """
+
+    @property
+    def entity_name(self) -> str:
+        return "faqs"
+
+    def generate(self) -> Iterator[dict[str, Any]]:
+        """Generate FAQ records with semantic clusters."""
+        count = self.config.get_count(BASE_COUNTS["faqs"])
+
+        # Define FAQ templates by category with semantic similarity
+        faq_templates = {
+            "shipping": [
+                (
+                    "How long does shipping take?",
+                    "Standard shipping takes 5-7 business days within the continental US. "
+                    "Express shipping is available for 2-3 day delivery. International "
+                    "orders typically arrive within 10-14 business days.",
+                ),
+                (
+                    "What is the delivery time for my order?",
+                    "Delivery times vary by shipping method. Standard delivery is 5-7 days, "
+                    "express is 2-3 days. You'll receive a tracking number once your order ships.",
+                ),
+                (
+                    "When will my package arrive?",
+                    "Package arrival depends on your shipping selection. Standard orders "
+                    "arrive in 5-7 business days. Check your confirmation email for the "
+                    "estimated delivery date.",
+                ),
+                (
+                    "Do you offer free shipping?",
+                    "Yes! We offer free standard shipping on orders over €75. Members of our "
+                    "loyalty program get free shipping on all orders regardless of total.",
+                ),
+                (
+                    "Can I track my order?",
+                    "Absolutely! Once your order ships, you'll receive an email with a "
+                    "tracking number. You can track your package on our website or the "
+                    "carrier's site.",
+                ),
+                (
+                    "Do you ship internationally?",
+                    "Yes, we ship to over 50 countries worldwide. International shipping "
+                    "costs and delivery times vary by destination. See our shipping page "
+                    "for details.",
+                ),
+            ],
+            "returns": [
+                (
+                    "What is your return policy?",
+                    "We accept returns within 30 days of purchase for items in original "
+                    "condition with tags attached. Sale items are final sale and cannot "
+                    "be returned.",
+                ),
+                (
+                    "How do I return an item?",
+                    "To initiate a return, log into your account, go to Order History, and "
+                    "select 'Return Item'. Print the prepaid shipping label and drop off "
+                    "at any carrier location.",
+                ),
+                (
+                    "Can I exchange my purchase?",
+                    "Yes! You can exchange items for a different size or color. Start an "
+                    "exchange through your account or contact customer service.",
+                ),
+                (
+                    "How long do refunds take?",
+                    "Refunds are processed within 5-7 business days of receiving your return. "
+                    "It may take an additional 3-5 days for the credit to appear on your statement.",
+                ),
+                (
+                    "Can I return a sale item?",
+                    "Items purchased at a discount of 50% or more are final sale and cannot "
+                    "be returned. Regular sale items can be returned within 30 days.",
+                ),
+            ],
+            "product_care": [
+                (
+                    "How do I wash my jacket?",
+                    "Most of our jackets are machine washable on cold with mild detergent. "
+                    "Check the care label inside your jacket. For waterproof items, use "
+                    "technical wash and reapply DWR treatment after washing.",
+                ),
+                (
+                    "How do I clean my hiking boots?",
+                    "Remove loose dirt with a brush, then wipe with a damp cloth. For leather "
+                    "boots, apply leather conditioner after cleaning. Allow to dry naturally "
+                    "away from direct heat.",
+                ),
+                (
+                    "Can I machine wash my backpack?",
+                    "We recommend hand washing backpacks with mild soap and water. Remove all "
+                    "items and loosen straps. Rinse thoroughly and air dry. Avoid machine washing.",
+                ),
+                (
+                    "How do I re-waterproof my rain gear?",
+                    "Wash your rain gear according to care instructions, then tumble dry on low "
+                    "or use a warm iron (without steam) to reactivate the DWR coating. For "
+                    "heavily used items, apply a spray-on DWR treatment.",
+                ),
+                (
+                    "How should I store my sleeping bag?",
+                    "Store your sleeping bag uncompressed in a large cotton or mesh storage sack. "
+                    "Keeping it compressed for long periods can damage the insulation.",
+                ),
+            ],
+            "account": [
+                (
+                    "How do I create an account?",
+                    "Click 'Sign Up' at the top of any page. Enter your email, create a password, "
+                    "and you're all set! Account holders enjoy faster checkout and order tracking.",
+                ),
+                (
+                    "I forgot my password. How do I reset it?",
+                    "Click 'Forgot Password' on the login page. Enter your email address and "
+                    "we'll send you a link to create a new password.",
+                ),
+                (
+                    "How do I update my payment method?",
+                    "Log into your account, go to 'Payment Methods' under account settings. "
+                    "You can add, remove, or update your credit cards and PayPal information.",
+                ),
+                (
+                    "What are the benefits of loyalty membership?",
+                    "Loyalty members earn points on every purchase, get free shipping, early "
+                    "access to sales, and exclusive member-only discounts. Points can be "
+                    "redeemed for discounts on future orders.",
+                ),
+                (
+                    "How do I unsubscribe from emails?",
+                    "Click the 'Unsubscribe' link at the bottom of any marketing email. You can "
+                    "also manage email preferences in your account settings.",
+                ),
+            ],
+            "sizing": [
+                (
+                    "How do I find my size?",
+                    "Check our size guide on each product page. We provide measurements in both "
+                    "inches and centimeters. When in doubt, order a size up for layering room.",
+                ),
+                (
+                    "What if something doesn't fit?",
+                    "No problem! We offer free exchanges for different sizes. Start an exchange "
+                    "through your account within 30 days of purchase.",
+                ),
+                (
+                    "Do your sizes run small?",
+                    "Our outdoor gear is designed for active use and may fit differently than "
+                    "casual clothing. Check the product reviews for fit feedback from customers "
+                    "with similar measurements.",
+                ),
+                (
+                    "What size tent do I need?",
+                    "Consider the number of people plus gear. A 2-person tent fits two people "
+                    "snugly; for comfort, size up. Our tent capacity ratings assume minimal gear.",
+                ),
+            ],
+            "warranty": [
+                (
+                    "What does your warranty cover?",
+                    "Our lifetime warranty covers manufacturing defects in materials and "
+                    "workmanship. Normal wear and tear, misuse, and damage from accidents "
+                    "are not covered.",
+                ),
+                (
+                    "How do I file a warranty claim?",
+                    "Contact customer service with your order number and photos of the defect. "
+                    "We'll review your claim and provide repair, replacement, or store credit.",
+                ),
+                (
+                    "Is accidental damage covered by warranty?",
+                    "Our warranty does not cover accidental damage. However, we offer a repair "
+                    "service for a fee. Contact us for a repair quote.",
+                ),
+            ],
+        }
+
+        # Generate FAQ entries
+        faq_id = 0
+        all_faqs = []
+
+        for category, questions in faq_templates.items():
+            for question, answer in questions:
+                faq_id += 1
+                record = {
+                    "id": f"FAQ-{faq_id:04d}",
+                    "category": category,
+                    "question": question,
+                    "answer": answer,
+                    "views": self.random_int(10, 5000),
+                    "helpful_votes": self.random_int(0, 500),
+                    "created_at": self.random_date(
+                        date(2022, 1, 1), self.config.start_date
+                    ).isoformat(),
+                    "updated_at": self.random_date(
+                        self.config.start_date,
+                        self.config.start_date + timedelta(days=self.config.months * 30),
+                    ).isoformat(),
+                }
+                all_faqs.append(record)
+
+        # If we need more records, add variations
+        while len(all_faqs) < count:
+            # Pick a random existing FAQ and create a variation
+            base_faq = self.random_choice(all_faqs[:30])  # From the core FAQs
+            faq_id += 1
+            variation = {
+                "id": f"FAQ-{faq_id:04d}",
+                "category": base_faq["category"],
+                "question": f"Question about {base_faq['category'].replace('_', ' ')}: {self.faker.sentence()}",
+                "answer": self.faker.paragraph(nb_sentences=3),
+                "views": self.random_int(1, 100),
+                "helpful_votes": self.random_int(0, 20),
+                "created_at": base_faq["created_at"],
+                "updated_at": base_faq["updated_at"],
+            }
+            all_faqs.append(variation)
+
+        # Inject defects for some FAQs
+        for record in all_faqs[:count]:
+            if self.should_inject_defect():
+                defect_type = self.random_choice(["stale", "empty_answer", "duplicate"])
+                if defect_type == "stale":
+                    record["updated_at"] = date(2020, 1, 1).isoformat()
+                elif defect_type == "empty_answer":
+                    record["answer"] = ""
+                # duplicate: leave as is (similar content is a valid defect to detect)
+
+            yield record
