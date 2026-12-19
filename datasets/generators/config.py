@@ -63,6 +63,7 @@ class GeneratorConfig:
 BASE_COUNTS = {
     "products": 500,
     "stores": 40,
+    "suppliers": 50,
     "customers": 2000,
     "orders": 10_000,
     "tickets": 1000,

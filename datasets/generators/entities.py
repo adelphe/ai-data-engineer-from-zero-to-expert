@@ -8,19 +8,21 @@ This module contains generators for all business entities:
 - Metrics and semantic layer definitions
 """
 
-from dataclasses import dataclass
-from datetime import date, datetime, timedelta
-from typing import Any, Iterator
+import contextlib
 import uuid
+from collections.abc import Iterator
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
 from .base import BaseGenerator
 from .config import (
     BASE_COUNTS,
     CATEGORIES,
     CUSTOMER_TIERS,
-    GeneratorConfig,
     REGIONS,
     TICKET_LABELS,
+    GeneratorConfig,
 )
 
 
@@ -189,7 +191,7 @@ class OrderGenerator(BaseGenerator):
             items = []
             total = 0.0
 
-            for j in range(num_items):
+            for _j in range(num_items):
                 product_id = self.random_choice(self.product_ids)
                 quantity = self.random_int(1, 3)
                 unit_price = self.random_float(10.0, 300.0)
@@ -400,7 +402,7 @@ class DriveFileGenerator(BaseGenerator):
         folders = ["/shared", "/marketing", "/sales", "/hr", "/finance", "/legal", "/product"]
         file_types = ["pdf", "docx", "xlsx", "pptx", "txt", "csv"]
 
-        for i in range(count):
+        for _i in range(count):
             file_id = f"FILE-{uuid.uuid4().hex[:12].upper()}"
             folder = self.random_choice(folders)
             file_type = self.random_choice(file_types)
@@ -421,6 +423,159 @@ class DriveFileGenerator(BaseGenerator):
             }
 
             yield record
+
+
+class SupplierGenerator(BaseGenerator):
+    """Generate supplier data with intentional encoding defects.
+
+    This generator creates supplier records for the 0.2 lab on robust file reading.
+    It intentionally injects:
+    - UTF-8/Latin-1 encoding mix (accented characters)
+    - Bad lines (truncated, extra fields, empty lines)
+    - Various CSV edge cases (quoted fields with commas, newlines in fields)
+    """
+
+    @property
+    def entity_name(self) -> str:
+        return "suppliers"
+
+    def generate(self) -> Iterator[dict[str, Any]]:
+        """Generate supplier records."""
+        count = self.config.get_count(BASE_COUNTS.get("suppliers", 50))
+
+        countries_with_accents = [
+            ("Österreich", "Austria"),
+            ("België", "Belgium"),
+            ("Česká republika", "Czech Republic"),
+            ("Danmark", "Denmark"),
+            ("España", "Spain"),
+            ("Suomi", "Finland"),
+            ("France", "France"),
+            ("Deutschland", "Germany"),
+            ("Ελλάδα", "Greece"),
+            ("Magyarország", "Hungary"),
+            ("Italia", "Italy"),
+            ("日本", "Japan"),
+            ("México", "Mexico"),
+            ("Norge", "Norway"),
+            ("Polska", "Poland"),
+            ("Portugal", "Portugal"),
+            ("România", "Romania"),
+            ("Sverige", "Sweden"),
+            ("Türkiye", "Turkey"),
+            ("中国", "China"),
+        ]
+
+        contact_domains = [
+            "supplier.com",
+            "outdoor-mfg.eu",
+            "textiles.de",
+            "equipment.co.uk",
+            "imports.fr",
+        ]
+
+        for i in range(count):
+            supplier_id = f"SUP-{i + 1:04d}"
+            country_local, country_english = self.random_choice(countries_with_accents)
+
+            # Build base record
+            contact_name = self.faker.name()
+            company_name = f"{self.faker.company()} {self.random_choice(['GmbH', 'Ltd', 'SRL', 'SA', 'Inc', 'Co'])}"
+
+            record = {
+                "id": supplier_id,
+                "company_name": company_name,
+                "country": country_local,
+                "country_code": country_english[:2].upper(),
+                "contact_name": contact_name,
+                "contact_email": f"{contact_name.lower().replace(' ', '.')}@{self.random_choice(contact_domains)}",
+                "lead_time_days": self.random_int(7, 90),
+                "min_order_value": self.random_int(500, 10000),
+                "rating": round(self.random_float(2.5, 5.0), 1),
+                "is_active": self.random.random() > 0.1,
+                "notes": self.faker.sentence(),
+            }
+
+            # Inject encoding defects
+            if self.should_inject_defect():
+                defect_type = self.random_choice([
+                    "latin1_encoding",
+                    "mixed_encoding",
+                    "control_chars",
+                ])
+                if defect_type == "latin1_encoding":
+                    # Simulate Latin-1 encoded text read as UTF-8
+                    with contextlib.suppress(UnicodeDecodeError, UnicodeEncodeError):
+                        record["company_name"] = record["company_name"].encode(
+                            "utf-8"
+                        ).decode("latin-1")
+                elif defect_type == "mixed_encoding":
+                    # Add characters that look garbled
+                    record["notes"] = "Lieferung nach Mönchengladbach".encode(
+                        "latin-1"
+                    ).decode("utf-8", errors="replace")
+                elif defect_type == "control_chars":
+                    # Add problematic control characters
+                    record["notes"] = "Note\x00with\x1fnull\x7fchars"
+
+            yield record
+
+    def generate_csv_file(self, path: Path, inject_line_errors: bool = True) -> int:
+        """Generate a CSV file with optional line-level errors.
+
+        Args:
+            path: Output file path
+            inject_line_errors: Whether to inject bad lines for testing
+
+        Returns:
+            Number of records written
+        """
+
+        records = list(self.generate())
+
+        # Inject line-level errors for the lab
+        bad_lines: list[tuple[int, str]] = []
+        if inject_line_errors and self.config.inject_defects:
+            # Add some bad lines at specific positions
+            bad_lines = [
+                (5, "SUP-BAD1,Missing fields"),  # Missing fields
+                (12, "SUP-BAD2,Company Name,Country,Code,Name,Email,30,1000,4.5,true,Note,ExtraField"),  # Extra field
+                (20, ""),  # Empty line
+                (25, "SUP-BAD3,Company with \"unescaped quotes,Country"),  # Malformed quotes
+                (30, "SUP-BAD4,Truncated li"),  # Truncated line
+            ]
+
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            # Write header
+            f.write("id,company_name,country,country_code,contact_name,contact_email,lead_time_days,min_order_value,rating,is_active,notes\n")
+
+            line_num = 1
+            bad_line_dict = dict(bad_lines)
+
+            for i, record in enumerate(records):
+                # Check if we should inject a bad line before this record
+                if i in bad_line_dict:
+                    f.write(bad_line_dict[i] + "\n")
+                    line_num += 1
+
+                # Write the actual record
+                values = [
+                    str(record["id"]),
+                    f'"{record["company_name"]}"' if "," in record["company_name"] else record["company_name"],
+                    f'"{record["country"]}"',
+                    record["country_code"],
+                    f'"{record["contact_name"]}"',
+                    record["contact_email"],
+                    str(record["lead_time_days"]),
+                    str(record["min_order_value"]),
+                    str(record["rating"]),
+                    str(record["is_active"]).lower(),
+                    f'"{record["notes"]}"' if record["notes"] else "",
+                ]
+                f.write(",".join(values) + "\n")
+                line_num += 1
+
+        return len(records)
 
 
 class MetricGenerator(BaseGenerator):
@@ -497,5 +652,4 @@ class MetricGenerator(BaseGenerator):
             },
         ]
 
-        for metric in metrics:
-            yield metric
+        yield from metrics
