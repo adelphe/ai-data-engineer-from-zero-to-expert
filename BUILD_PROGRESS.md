@@ -32,6 +32,8 @@ Live status of the build. Updated at the end of each session.
   - `SupplierGenerator` added to `datasets/generators/entities.py` with encoding defects and bad lines
   - 11 tests (100 points), 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
   - Solution passes, starter fails, lint clean, runtime <1s
+  - **Lint/type cleanup**: Fixed all ruff lint errors, applied ruff format, resolved mypy type errors across codebase
+  - CI now passing (lint, format, mypy, tests)
 
 ---
 
