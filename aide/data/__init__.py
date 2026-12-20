@@ -13,10 +13,26 @@ from .frames import (
     compare_results,
     schema_to_dict,
 )
+from .manifest import (
+    SplitInfo,
+    DatasetCard,
+    DatasetManifest,
+    LeakageFreeSplitter,
+    compute_content_hash,
+    create_manifest,
+)
 
 __all__ = [
+    # frames.py
     "polars_to_duckdb",
     "duckdb_to_polars",
     "compare_results",
     "schema_to_dict",
+    # manifest.py
+    "SplitInfo",
+    "DatasetCard",
+    "DatasetManifest",
+    "LeakageFreeSplitter",
+    "compute_content_hash",
+    "create_manifest",
 ]

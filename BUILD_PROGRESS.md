@@ -71,12 +71,29 @@ Live status of the build. Updated at the end of each session.
   - **Fixed pyproject.toml**: Added scipy>=1.14.0 dependency for 0.4 statistics lab
   - All L0 modules verified: solutions pass, starters fail, lint clean
   - 0.1 (Workstation), 0.2 (Python), 0.3 (Tabular), 0.4 (Statistics), 0.5 (How AI Uses Data), 0.6 (AI Assistants), G0 (Data Detective) all working
+- **P03-module L1: 1.1, 1.2, 1.3**: Three L1 foundation modules built:
+  - **Module 1.1 (Data Management for AI)**: Full lesson on raw/bronze/silver/gold zones, train/val/test splits, leakage prevention
+    - `aide/data/manifest.py` with `DatasetManifest`, `DatasetCard`, `LeakageFreeSplitter`, `create_manifest`
+    - Leakage-free splitting with group-based and temporal validation
+    - Lab: Create managed Northpeak ticket dataset with manifest (100 points)
+    - 6 tests, 3-tier hints, exercises, quiz
+  - **Module 1.2 (Ingestion)**: Full lesson on idempotency, incremental loads, checkpoints, exponential backoff
+    - `aide/ingest/` package with `Checkpoint`, `IngestResult`, `FileIngester`, `retry_with_backoff`
+    - Line-based checkpointing, file change detection via SHA-256 hash
+    - Lab: Build resumable JSONL ingester for tickets (100 points)
+    - 8 tests, 3-tier hints, exercises, quiz
+  - **Module 1.3 (Cleaning & Transformation)**: Full lesson on Unicode normalization, deduplication, PII detection/redaction
+    - `aide/clean/` package with `NormalizationConfig`, `DedupResult`, `PIIType`, `PIIMatch`, `RedactionConfig`
+    - Text normalization (NFKC, whitespace), exact/key-based deduplication, regex-based PII detection with Luhn validation
+    - Lab: Build cleaning pipeline for dirty tickets (100 points)
+    - 6 tests, 3-tier hints, exercises, quiz
+  - All 20 tests pass, starters fail, lint clean
 
 ---
 
 ## Next
 
-- L1 modules: 1.1, 1.2, 1.3
+- L1 modules: 1.4, 1.5, 1.6
 
 ---
 
