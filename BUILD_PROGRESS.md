@@ -88,12 +88,22 @@ Live status of the build. Updated at the end of each session.
     - Lab: Build cleaning pipeline for dirty tickets (100 points)
     - 6 tests, 3-tier hints, exercises, quiz
   - All 20 tests pass, starters fail, lint clean
+- **P03-module L1: 1.5**: Module 1.5 (Versioning, reproducibility & lakehouse) built:
+  - **Module 1.5 (Versioning, reproducibility & lakehouse)**: Full lesson on content-addressed storage, snapshots, time travel, schema evolution
+    - `aide/version/` package with `ContentAddressedStore`, `Snapshot`, `Change`, `ChangeType`
+    - `aide/lakehouse/` package with `IcebergTableManager`, `TableSnapshot`, `SchemaEvolution`
+    - Content-addressed storage from scratch with SHA-256 hashing
+    - PyIceberg integration with time travel queries
+    - Schema evolution (add/drop columns without rewrite)
+    - Lab: Version dataset, compare versions, Iceberg time travel (100 points)
+    - 8 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
+    - Checkpoint in `checkpoints/1.5/`
 
 ---
 
 ## Next
 
-- L1 modules: 1.4, 1.5, 1.6
+- G1 (Clean Training Set) gate
 
 ---
 

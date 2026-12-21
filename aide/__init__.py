@@ -11,6 +11,8 @@ Key components:
 - aide.eval: Evaluation judges (MockJudge)
 - aide.score: Agent-ready scorer
 - aide.grade: Grader CLI
+- aide.version: Content-addressed storage and versioning
+- aide.lakehouse: Iceberg table helpers
 """
 
 __version__ = "0.1.0"
