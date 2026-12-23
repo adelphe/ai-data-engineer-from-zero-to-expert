@@ -98,12 +98,21 @@ Live status of the build. Updated at the end of each session.
     - Lab: Version dataset, compare versions, Iceberg time travel (100 points)
     - 8 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
     - Checkpoint in `checkpoints/1.5/`
+- **P04-gate-G1**: Gate G1 (Clean Training Set) built:
+  - **Gate G1 (Clean Training Set)**: Level 1 cumulative assessment integrating skills from modules 1.1–1.5
+    - `modules/L1/G1_clean_training_set/` with README, LAB, quiz, 3-tier hints
+    - Lab: Transform messy ticket dump into versioned, deduplicated, leakage-free classification dataset
+    - 10 tasks: ingest (checkpoint), normalize, deduplicate, PII redaction, quality gate, validation, leakage-free split, versioning, manifest creation, full pipeline
+    - 20 tests (110 points including bonus), agent-ready scorecard (F1, F2, F5)
+    - `generate_data.py` creates reproducible messy ticket export with duplicates, PII, invalid priorities
+    - Solution passes all 20 tests, starter fails all tests, lint clean
+    - Checkpoint package in `checkpoints/G1/`
 
 ---
 
 ## Next
 
-- G1 (Clean Training Set) gate
+- L2 Module 2.1 or next priority from BUILD_ORDER.md
 
 ---
 
