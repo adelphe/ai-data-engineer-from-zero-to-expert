@@ -55,10 +55,7 @@ def compare_distributions(
     # Choose test automatically if requested
     if test == "auto":
         # Use t-test for large samples (CLT applies), Mann-Whitney otherwise
-        if len(sample_a) >= 30 and len(sample_b) >= 30:
-            test = "t"
-        else:
-            test = "mann-whitney"
+        test = "t" if len(sample_a) >= 30 and len(sample_b) >= 30 else "mann-whitney"
 
     # Run the appropriate test
     if test == "t":

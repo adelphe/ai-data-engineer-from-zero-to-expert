@@ -25,16 +25,15 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import shutil
 from dataclasses import dataclass, field
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 
-class ChangeType(str, Enum):
+class ChangeType(StrEnum):
     """Type of change between two snapshots."""
 
     ADDED = "added"

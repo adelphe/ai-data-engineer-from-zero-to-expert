@@ -7,17 +7,17 @@ Introduced in Module 0.4 (Statistics).
 Extended in Module 3.3 (Drift Detection).
 """
 
-from .descriptive import (
-    describe_column,
-    percentile,
-    iqr,
-    coefficient_of_variation,
-)
 from .comparison import (
     compare_distributions,
-    is_change_significant,
     compute_effect_size,
+    is_change_significant,
     sample_size_for_effect,
+)
+from .descriptive import (
+    coefficient_of_variation,
+    describe_column,
+    iqr,
+    percentile,
 )
 
 __all__ = [

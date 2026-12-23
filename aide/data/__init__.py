@@ -8,16 +8,16 @@ Extended in Module 1.1 (Data Management), 2.1 (Features).
 """
 
 from .frames import (
-    polars_to_duckdb,
-    duckdb_to_polars,
     compare_results,
+    duckdb_to_polars,
+    polars_to_duckdb,
     schema_to_dict,
 )
 from .manifest import (
-    SplitInfo,
     DatasetCard,
     DatasetManifest,
     LeakageFreeSplitter,
+    SplitInfo,
     compute_content_hash,
     create_manifest,
 )

@@ -16,8 +16,8 @@ Introduced in Module 1.5 (Versioning, reproducibility & lakehouse).
 
 from aide.lakehouse.tables import (
     IcebergTableManager,
-    TableSnapshot,
     SchemaEvolution,
+    TableSnapshot,
 )
 
 __all__ = [

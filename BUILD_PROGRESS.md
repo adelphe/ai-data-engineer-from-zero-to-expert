@@ -107,6 +107,13 @@ Live status of the build. Updated at the end of each session.
     - `generate_data.py` creates reproducible messy ticket export with duplicates, PII, invalid priorities
     - Solution passes all 20 tests, starter fails all tests, lint clean
     - Checkpoint package in `checkpoints/G1/`
+- **PR-review L1**: Level 1 comprehensive review completed:
+  - **Fixed aide/lakehouse/tables.py**: Updated for pyiceberg Summary API change (pydantic v2 uses `model_dump()`)
+  - **Fixed aide/lakehouse/tables.py**: Renamed shadowed `field` variable to `schema_field` in `get_schema()`
+  - **Fixed aide/version/cas.py**: Changed `ChangeType(str, Enum)` to `ChangeType(StrEnum)` for Python 3.12
+  - **Fixed aide/stats/comparison.py**: Simplified test selection with ternary operator
+  - **Removed unused imports**: `tempfile`, `pyarrow`, `os` from various aide/ files
+  - All 57 L1 tests pass with solutions, all starters fail appropriately, lint clean
 
 ---
 

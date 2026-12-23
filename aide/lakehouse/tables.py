@@ -26,7 +26,6 @@ Introduced in Module 1.5 (Versioning, reproducibility & lakehouse).
 
 from __future__ import annotations
 
-import tempfile
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -34,7 +33,6 @@ from typing import Any
 
 import duckdb
 import polars as pl
-import pyarrow as pa
 from pyiceberg.catalog.sql import SqlCatalog
 from pyiceberg.schema import Schema
 from pyiceberg.table import Table
@@ -70,10 +68,16 @@ class TableSnapshot:
     @classmethod
     def from_iceberg(cls, snapshot: Any) -> TableSnapshot:
         """Create from Iceberg snapshot object."""
+        # Use model_dump() for pydantic v2 Summary objects
+        summary = (
+            snapshot.summary.model_dump()
+            if hasattr(snapshot.summary, "model_dump")
+            else dict(snapshot.summary)
+        )
         return cls(
             snapshot_id=snapshot.snapshot_id,
             timestamp=datetime.fromtimestamp(snapshot.timestamp_ms / 1000),
-            summary=dict(snapshot.summary),
+            summary=summary,
             parent_id=snapshot.parent_snapshot_id,
         )
 
@@ -229,10 +233,10 @@ class IcebergTableManager:
         )
 
         # Create namespace if needed
-        try:
+        import contextlib
+
+        with contextlib.suppress(Exception):
             self.catalog.create_namespace(namespace)
-        except Exception:
-            pass  # Namespace already exists
 
         # DuckDB connection for queries
         self._duckdb_conn: duckdb.DuckDBPyConnection | None = None
@@ -274,7 +278,7 @@ class IcebergTableManager:
         self,
         name: str,
         df: pl.DataFrame,
-        partition_by: list[str] | None = None,
+        partition_by: list[str] | None = None,  # noqa: ARG002 - Reserved for future partitioning support
     ) -> None:
         """Create a new Iceberg table from a DataFrame.
 
@@ -456,8 +460,8 @@ class IcebergTableManager:
         schema = table.schema()
 
         result = {}
-        for field in schema.fields:
-            result[field.name] = str(field.field_type)
+        for schema_field in schema.fields:
+            result[schema_field.name] = str(schema_field.field_type)
 
         return result
 
