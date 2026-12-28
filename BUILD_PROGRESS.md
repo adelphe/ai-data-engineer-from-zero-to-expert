@@ -114,12 +114,28 @@ Live status of the build. Updated at the end of each session.
   - **Fixed aide/stats/comparison.py**: Simplified test selection with ternary operator
   - **Removed unused imports**: `tempfile`, `pyarrow`, `os` from various aide/ files
   - All 57 L1 tests pass with solutions, all starters fail appropriately, lint clean
+- **P03-module L2: 2.1, 2.2**: Two L2 modules built:
+  - **Module 2.1 (Features & Training Data)**: Full lesson on point-in-time joins, label quality, training data builders
+    - `aide/features/` package with `PointInTimeJoin`, `cohens_kappa`, `fleiss_kappa`, `TrainingDataBuilder`
+    - Point-in-time joins to prevent temporal leakage (F3 Semantic Clarity)
+    - Cohen's & Fleiss' kappa for inter-rater agreement
+    - SFT/DPO training data builders with JSONL export
+    - Lab: Build feature pipeline for ticket resolution prediction (100 points)
+    - 14 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
+  - **Module 2.2 (Connectors & Sync)**: Full lesson on incremental sync, change detection, permission tracking
+    - `aide/connectors/` package with `Document`, `Permission`, `Change`, `SyncState`, `Connector` protocol
+    - WikiConnector, DriveConnector, TicketsConnector with pagination and rate limiting
+    - Change detection (creates, updates, deletes, permission changes)
+    - Cross-source deduplication via content hashing
+    - Lab: Build multi-source sync system (100 points)
+    - 12 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
+  - All 26 tests pass with solutions, all starters fail appropriately, lint clean
 
 ---
 
 ## Next
 
-- L2 Module 2.1 or next priority from BUILD_ORDER.md
+- L2 Module 2.3, 2.4, 2.5 (next priority from BUILD_ORDER.md row 13)
 
 ---
 

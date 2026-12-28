@@ -15,7 +15,7 @@ Run one row per Claude Code session (`/clear` between rows). Tick the box when d
 | ✓ | 9 | P03-module | L1: 1.5 | 1.4 already built in the pilot |
 | ✓ | 10 | P04-gate | G1 Clean Training Set | |
 | ✓ | 11 | PR-review | L1 | **REVIEW** |
-| ☐ | 12 | P03-module | L2: 2.1, 2.2 | |
+| ✓ | 12 | P03-module | L2: 2.1, 2.2 | |
 | ☐ | 13 | P03-module | L2: 2.3, 2.4, 2.5 | |
 | ☐ | 14 | P03-module | L2: 2.7 | 2.6 already built in the pilot |
 | ☐ | 15 | P05-docchat | DocChat v1 = G2 | try it yourself: `make docchat V=1` |
