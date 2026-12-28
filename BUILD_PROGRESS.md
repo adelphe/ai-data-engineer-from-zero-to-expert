@@ -130,12 +130,39 @@ Live status of the build. Updated at the end of each session.
     - Lab: Build multi-source sync system (100 points)
     - 12 tests, 3-tier hints, exercises, quiz with 10 Qs + 2 spaced review
   - All 26 tests pass with solutions, all starters fail appropriately, lint clean
+- **P03-module L2: 2.3, 2.4, 2.5**: Three L2 modules built:
+  - **Module 2.3 (Document Processing)**: Full lesson on parsing HTML/Markdown, MinHash, LSH, boilerplate removal
+    - `aide/parse/` package with `Document`, `ParsedDocument`, `Section`, `Table`, `ContentType`
+    - `HTMLParser` for structure extraction from HTML (headings, tables, clean text)
+    - `MarkdownParser` for Markdown structure (headings, tables, links)
+    - `MinHasher` for computing document signatures (n-gram based, deterministic)
+    - `NearDuplicateDetector` with LSH bands for efficient O(n) duplicate finding
+    - `BoilerplateRemover` with configurable patterns
+    - Lab: Build document processing pipeline (100 points)
+    - 16 tests, 3-tier hints, exercises, quiz with 5 Qs
+  - **Module 2.4 (Chunking Strategies)**: Full lesson on fixed, recursive, semantic, structure-aware chunking
+    - `aide/chunk/` package with `Chunk`, `ChunkConfig`, `ChunkMetadata`
+    - `FixedChunker` with configurable size and overlap
+    - `RecursiveChunker` with hierarchical separators (paragraphs → sentences → words)
+    - `SemanticChunker` for sentence-boundary splitting
+    - `StructureAwareChunker` for section-based chunking with metadata
+    - Stable chunk ID generation with `generate_chunk_id()`
+    - Lab: Compare chunking strategies (100 points)
+    - 10 tests, 3-tier hints, exercises, quiz with 5 Qs
+  - **Module 2.5 (Embeddings)**: Full lesson on models, batching, caching, versioning
+    - `aide/embed/` extended with `CachingEmbedder`, `BatchingEmbedder`
+    - `InMemoryCache` and `DiskCache` with LRU eviction
+    - Content-aware invalidation via SHA-256 content hashing
+    - Model versioning to prevent mixing incompatible vectors
+    - Lab: Build embedding pipeline with cache and versioning (100 points)
+    - 12 tests, 3-tier hints, exercises, quiz with 5 Qs
+  - All 38 tests pass with solutions (16 + 10 + 12), all starters fail appropriately, lint clean
 
 ---
 
 ## Next
 
-- L2 Module 2.3, 2.4, 2.5 (next priority from BUILD_ORDER.md row 13)
+- L2 Module 2.7 (next priority from BUILD_ORDER.md row 14)
 
 ---
 
